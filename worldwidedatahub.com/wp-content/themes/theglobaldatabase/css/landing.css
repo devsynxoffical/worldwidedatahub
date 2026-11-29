@@ -177,3 +177,15 @@
   .lp-sticky{display:flex}
   .lp-page{padding-bottom:70px}
 }
+
+/* Quick answer + key facts (AEO block) */
+.lp-answer-sec{padding-top:34px;padding-bottom:34px}
+.lp-answer{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start;background:#fff;border:1px solid #e3e8f2;border-radius:16px;padding:26px 28px;box-shadow:0 6px 24px rgba(18,53,91,.06)}
+.lp-answer h2{font-size:1.45rem;margin:6px 0 10px}
+.lp-answer-text p{font-size:1.02rem;line-height:1.65;margin:0 0 10px}
+.lp-answer-meta{font-size:.85rem!important;color:#5b6573}
+.lp-facts{width:100%;border-collapse:collapse;font-size:.93rem}
+.lp-facts caption{caption-side:top;text-align:left;font-weight:700;color:#12355b;padding:0 0 8px;font-size:1rem}
+.lp-facts th,.lp-facts td{border-top:1px solid #e3e8f2;padding:8px 6px;vertical-align:top;text-align:left}
+.lp-facts th{width:34%;color:#5b6573;font-weight:600;white-space:nowrap}
+@media(max-width:860px){.lp-answer{grid-template-columns:1fr;padding:20px 18px}.lp-facts th{white-space:normal}}

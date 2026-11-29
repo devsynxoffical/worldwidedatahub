@@ -62,6 +62,7 @@
         </div>
       </div>
     </div>
+    <?php if ( function_exists( 'wwdh_footer_hubs' ) ) { echo wwdh_footer_hubs(); } ?>
     <div class="lower-footer">
       <div class="container">
         <div class="row">

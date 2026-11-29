@@ -1,0 +1,211 @@
+<?php
+/**
+ * WWDH answer-engine (AEO) and generative-search (GEO) helpers:
+ * - direct-answer block, key-facts table and Service schema on data landing pages
+ * - FAQPage schema and a visible "last updated" line on blog posts
+ * - sitewide footer links to every list page (crawl discovery)
+ * - automatic IndexNow ping whenever a post, page or product is published or updated
+ *
+ * Only facts already stated on the site are used (fields, free sample, one-time
+ * payment, $109 to $249 country database prices). No record counts.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/* slug => array( article, term, audience, country for schema or '' ) */
+function wwdh_list_pages() {
+	return array(
+		'usa-email-list'                 => array( 'A', 'USA business email list', 'companies and business contacts in the United States', 'United States' ),
+		'canada-email-list'              => array( 'A', 'Canada business email list', 'companies and business contacts in Canada', 'Canada' ),
+		'australia-email-list'           => array( 'An', 'Australia business email list', 'companies and business contacts in Australia', 'Australia' ),
+		'uae-email-list'                 => array( 'A', 'UAE email list', 'companies and business contacts in the United Arab Emirates', 'United Arab Emirates' ),
+		'dubai-companies-list'           => array( 'A', 'Dubai companies list', 'companies and business contacts in Dubai', 'United Arab Emirates' ),
+		'saudi-arabia-email-list'        => array( 'A', 'Saudi Arabia email list', 'companies and business contacts in Saudi Arabia', 'Saudi Arabia' ),
+		'singapore-email-list'           => array( 'A', 'Singapore email list', 'companies and business contacts in Singapore', 'Singapore' ),
+		'thailand-email-list'            => array( 'A', 'Thailand email list', 'companies and business contacts in Thailand', 'Thailand' ),
+		'germany-email-list'             => array( 'A', 'Germany business email list', 'companies and business contacts in Germany', 'Germany' ),
+		'france-email-list'              => array( 'A', 'France email list', 'companies and business contacts in France', 'France' ),
+		'spain-email-list'               => array( 'A', 'Spain email list', 'companies and business contacts in Spain', 'Spain' ),
+		'brazil-email-list'              => array( 'A', 'Brazil email list', 'companies and business contacts in Brazil', 'Brazil' ),
+		'netherlands-email-list'         => array( 'A', 'Netherlands email list', 'companies and business contacts in the Netherlands', 'Netherlands' ),
+		'doctors-email-list'             => array( 'A', 'doctors email list', 'doctors, clinics and medical practices', '' ),
+		'restaurant-email-list'          => array( 'A', 'restaurant email list', 'restaurants, cafes and food service businesses', '' ),
+		'construction-email-list'        => array( 'A', 'construction email list', 'construction companies, contractors and building suppliers', '' ),
+		'real-estate-email-list'         => array( 'A', 'real estate email list', 'real estate agencies, brokers and property developers', '' ),
+		'it-companies-email-list'        => array( 'An', 'IT companies email list', 'IT, software and technology companies', '' ),
+		'manufacturing-email-list'       => array( 'A', 'manufacturing email list', 'manufacturers and industrial companies', '' ),
+		'ceo-email-list'                 => array( 'A', 'CEO email list', 'chief executives, founders and business owners', '' ),
+		'cfo-email-list'                 => array( 'A', 'CFO email list', 'chief financial officers and finance directors', '' ),
+		'cto-email-list'                 => array( 'A', 'CTO email list', 'chief technology officers and IT directors', '' ),
+		'hr-email-list'                  => array( 'An', 'HR email list', 'HR managers and people directors', '' ),
+		'marketing-directors-email-list' => array( 'A', 'marketing directors email list', 'marketing directors and heads of marketing', '' ),
+		'buy-email-list'                 => array( 'A', 'B2B email list', 'companies and business contacts, organized by country, industry or job title', '' ),
+	);
+}
+
+function wwdh_list_answer( $row ) {
+	return $row[0] . ' ' . $row[1] . ' is a database of ' . $row[2] . '. WorldWide DataHub supplies it as a one-time purchase with no subscription. '
+		. 'Records can include contact name, job title, company name, business email, phone or mobile number, industry, city and website. '
+		. 'You can target by industry, city and job title, and request a free sample before you pay.';
+}
+
+/* Direct-answer block + key facts, placed right after the hero section. */
+function wwdh_landing_answer_block( $post ) {
+	$pages = wwdh_list_pages();
+	if ( ! $post || ! isset( $pages[ $post->post_name ] ) ) {
+		return '';
+	}
+	$row   = $pages[ $post->post_name ];
+	$term  = $row[1];
+	$facts = array(
+		'What it is'      => 'A database of ' . $row[2],
+		'Data fields'     => 'Contact name, job title, company name, business email, phone or mobile, industry, city, website',
+		'Targeting'       => 'Industry, city or region, job title',
+		'Payment'         => 'One-time payment, no subscription',
+		'Price'           => 'Ready-made country databases from $109 to $249. Custom lists by quote',
+		'Free sample'     => 'Yes, before you buy',
+		'Response time'   => 'Within one business day',
+		'Page updated'    => get_the_modified_date( 'F Y', $post ),
+	);
+	$o  = '<section class="lp-section lp-answer-sec"><div class="lp-container"><div class="lp-answer">';
+	$o .= '<div class="lp-answer-text"><span class="lp-eyebrow">Quick answer</span>';
+	$o .= '<h2>What is ' . esc_html( strtolower( $row[0] ) . ' ' . $term ) . '?</h2>';
+	$o .= '<p>' . esc_html( wwdh_list_answer( $row ) ) . '</p>';
+	$o .= '<p class="lp-answer-meta">Reviewed by the WorldWide DataHub data team. Last updated ' . esc_html( get_the_modified_date( 'F j, Y', $post ) ) . '.</p></div>';
+	$o .= '<div class="lp-answer-facts"><table class="lp-facts"><caption>Key facts</caption><tbody>';
+	foreach ( $facts as $k => $v ) {
+		$o .= '<tr><th scope="row">' . esc_html( $k ) . '</th><td>' . esc_html( $v ) . '</td></tr>';
+	}
+	$o .= '</tbody></table></div></div></div></section>';
+	return $o;
+}
+
+/* Service schema for list pages. */
+function wwdh_landing_service_schema( $post ) {
+	$pages = wwdh_list_pages();
+	if ( ! $post || ! isset( $pages[ $post->post_name ] ) ) {
+		return '';
+	}
+	$row  = $pages[ $post->post_name ];
+	$data = array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'Service',
+		'name'        => get_the_title( $post ),
+		'serviceType' => 'Business contact database',
+		'description' => wwdh_list_answer( $row ),
+		'url'         => get_permalink( $post ),
+		'provider'    => array(
+			'@type' => 'Organization',
+			'name'  => 'WorldWide DataHub',
+			'url'   => home_url( '/' ),
+		),
+		'offers'      => array(
+			'@type'         => 'AggregateOffer',
+			'priceCurrency' => 'USD',
+			'lowPrice'      => '109',
+			'highPrice'     => '249',
+		),
+	);
+	if ( $row[3] ) {
+		$data['areaServed'] = array( '@type' => 'Country', 'name' => $row[3] );
+	}
+	return '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+}
+
+/* Blog posts: FAQPage schema from the "Frequently asked questions" section. */
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	$content = get_post_field( 'post_content', get_queried_object_id() );
+	$pos     = stripos( $content, 'Frequently asked questions</h2>' );
+	if ( false === $pos ) {
+		return;
+	}
+	$tail = substr( $content, $pos + 31 );
+	$next = stripos( $tail, '<h2' );
+	if ( false !== $next ) {
+		$tail = substr( $tail, 0, $next );
+	}
+	if ( ! preg_match_all( '#<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>#s', $tail, $m, PREG_SET_ORDER ) ) {
+		return;
+	}
+	$faq = array();
+	foreach ( $m as $r ) {
+		$faq[] = array(
+			'@type'          => 'Question',
+			'name'           => trim( wp_strip_all_tags( $r[1] ) ),
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => trim( wp_strip_all_tags( $r[2] ) ) ),
+		);
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faq ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+} );
+
+/* Blog posts: visible freshness and authorship line. */
+add_filter( 'the_content', function ( $content ) {
+	if ( is_singular( 'post' ) && in_the_loop() && is_main_query() ) {
+		$content = '<p class="wwdh-updated">By the WorldWide DataHub team. Last updated ' . esc_html( get_the_modified_date( 'F j, Y' ) ) . '.</p>' . $content;
+	}
+	return $content;
+}, 5 );
+
+/* Footer: links to every list page so crawlers reach them from any URL. */
+function wwdh_footer_hubs() {
+	$o = '<div class="wwdh-hubs"><div class="container"><p class="footer-title">Popular email lists</p><ul>';
+	foreach ( wwdh_list_pages() as $slug => $row ) {
+		$o .= '<li><a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . esc_html( ucfirst( $row[1] ) ) . '</a></li>';
+	}
+	$o .= '<li><a href="' . esc_url( home_url( '/consumer-email-list/' ) ) . '">Consumer email list</a></li>';
+	$o .= '<li><a href="' . esc_url( home_url( '/b2b-data-compliance/' ) ) . '">B2B data compliance guide</a></li>';
+	$o .= '<li><a href="' . esc_url( home_url( '/blog/' ) ) . '">Guides</a></li>';
+	return $o . '</ul></div></div>';
+}
+
+add_action( 'wp_head', function () {
+	echo '<style>.wwdh-hubs{background:#0b1437;padding:6px 0 26px}.wwdh-hubs ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}.wwdh-hubs a{color:#c7cfe6;font-size:14px;text-decoration:none}.wwdh-hubs a:hover{color:#fff;text-decoration:underline}.wwdh-updated{font-size:14px;color:#5b6573;margin:0 0 18px}</style>' . "\n";
+} );
+
+/*
+ * IndexNow: tell Bing and other IndexNow engines about every published or
+ * updated post, page and product, at most once per URL every 10 minutes.
+ */
+add_action( 'transition_post_status', function ( $new, $old, $post ) {
+	if ( 'publish' !== $new || ! in_array( $post->post_type, array( 'post', 'page', 'product' ), true ) ) {
+		return;
+	}
+	if ( get_transient( 'wwdh_inow_' . $post->ID ) ) {
+		return;
+	}
+	set_transient( 'wwdh_inow_' . $post->ID, 1, 10 * MINUTE_IN_SECONDS );
+	$key  = '9c340550dc224f03b33dad0bd9da36dd';
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$urls = array( get_permalink( $post ) );
+	if ( 'post' === $post->post_type ) {
+		$urls[] = home_url( '/blog/' );
+	}
+	$res  = wp_remote_post( 'https://api.indexnow.org/indexnow', array(
+		'timeout' => 6,
+		'headers' => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+		'body'    => wp_json_encode( array( 'host' => $host, 'key' => $key, 'keyLocation' => home_url( '/' . $key . '.txt' ), 'urlList' => $urls ) ),
+	) );
+	update_option( 'wwdh_indexnow_last', array(
+		'time' => gmdate( 'c' ),
+		'url'  => $urls[0],
+		'code' => is_wp_error( $res ) ? $res->get_error_message() : wp_remote_retrieve_response_code( $res ),
+	), false );
+}, 10, 3 );
+
+/* Admin-only status check for the IndexNow ping. */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'wwdh/v1', '/indexnow-status', array(
+		'methods'             => 'GET',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_options' );
+		},
+		'callback'            => function () {
+			return get_option( 'wwdh_indexnow_last', array() );
+		},
+	) );
+} );
