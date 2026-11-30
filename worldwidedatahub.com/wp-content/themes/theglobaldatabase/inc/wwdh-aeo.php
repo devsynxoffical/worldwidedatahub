@@ -209,3 +209,29 @@ add_action( 'rest_api_init', function () {
 		},
 	) );
 } );
+
+/*
+ * WhatsApp button next to "Add to cart" on product pages. Opens a chat with the
+ * site's WhatsApp number (top bar setting) and a prefilled message naming the product.
+ */
+function wwdh_whatsapp_button( $product ) {
+	$number = '919051158007';
+	if ( function_exists( 'get_field' ) ) {
+		$bar = get_field( 'top_bar', 'option' );
+		if ( is_array( $bar ) && ! empty( $bar['whatsapp_phone'] ) ) {
+			$digits = preg_replace( '/\D+/', '', $bar['whatsapp_phone'] );
+			if ( strlen( $digits ) >= 10 ) {
+				$number = $digits;
+			}
+		}
+	}
+	$text = 'Hi, I am interested in "' . wp_strip_all_tags( html_entity_decode( $product->get_name(), ENT_QUOTES, 'UTF-8' ) ) . '". Can you share more details? ' . get_permalink( $product->get_id() );
+	$url  = 'https://wa.me/' . $number . '?text=' . rawurlencode( $text );
+	return '<div class="wa_ask"><a href="' . esc_url( $url ) . '" target="_blank" rel="noopener nofollow"><i class="fa fa-whatsapp" aria-hidden="true"></i> Ask on WhatsApp</a></div>';
+}
+
+add_action( 'wp_head', function () {
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		echo '<style>.wa_ask{display:inline-block;padding-left:10px;vertical-align:top}.wa_ask a{display:block;font-size:16px;border-radius:40px;text-decoration:none;background:#25d366;color:#fff!important;padding:8px 20px;font-weight:600}.wa_ask a:hover{background:#1da851;text-decoration:none}.wa_ask .fa{font-size:18px;margin-right:4px}@media(max-width:600px){.req_sample,.wa_ask{padding-left:0;margin-top:10px;display:block}.req_sample a,.wa_ask a{text-align:center}}</style>' . "\n";
+	}
+} );
