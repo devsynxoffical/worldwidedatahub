@@ -265,7 +265,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_bus_european = get_category_link(19); ?> 
             <a href="<?php echo esc_url( $category_link_bus_european ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Europe-Business1.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Europe-Business1.jpg" alt="Europe business databases">
               </a>
             </div>
           </div>            
@@ -328,7 +328,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_bus_european = get_category_link(17); ?> 
             <a href="<?php echo esc_url( $category_link_bus_european ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Asia-Business1-3.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Asia-Business1-3.jpg" alt="Asia business databases">
               </a>
             </div>
           </div>            
@@ -390,7 +390,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_bus_european = get_category_link(20); ?> 
             <a href="<?php echo esc_url( $category_link_bus_european ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/south-america-Business1-3.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/south-america-Business1-3.jpg" alt="South America business databases">
               </a>
             </div>
           </div>            
@@ -453,7 +453,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_bus_european = get_category_link(29); ?> 
             <a href="<?php echo esc_url( $category_link_bus_european ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Ocena-Business1-3.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Ocena-Business1-3.jpg" alt="Oceania business databases">
               </a>
             </div>
           </div>            
@@ -516,7 +516,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_bus_european = get_category_link(28); ?> 
             <a href="<?php echo esc_url( $category_link_bus_european ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Africa-Business1-3.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Africa-Business1-3.jpg" alt="Africa business databases">
               </a>
             </div>
           </div>            
@@ -663,7 +663,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_con_north = get_category_link(25); ?> 
             <a href="<?php echo esc_url( $category_link_con_north ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/North-America-Consumer1.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/North-America-Consumer1.jpg" alt="North America consumer email lists">
               </a>
             </div>
           </div>            
@@ -723,7 +723,7 @@ get_header();
             <div class="product-item-advertisement">
             <?php $category_link_con_erope = get_category_link(27); ?> 
             <a href="<?php echo esc_url( $category_link_con_erope ); ?>">
-              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Europe-Consumer1.jpg" alt="">
+              <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/Europe-Consumer1.jpg" alt="Europe consumer email lists">
               </a>
             </div>            
           </div>            

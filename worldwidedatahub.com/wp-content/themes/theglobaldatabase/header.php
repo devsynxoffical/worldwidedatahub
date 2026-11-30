@@ -24,7 +24,8 @@
 
    <?php wp_head(); ?>
     <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/bootstrap.min.css?ver=4.4.1"><!-- self-hosted, identical to the BootstrapCDN 4.4.1 file (same sha384) -->
-    <link href="https://fonts.googleapis.com/css2?family=Muli:wght@400;500;600;700;800&family=Staatliches&display=swap" rel="stylesheet">
+    <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/fonts/mulish-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/fonts/fonts.css?ver=5.3.0"><!-- self-hosted Muli + Staatliches (was Google Fonts) -->
     <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/font-awesome/css/font-awesome.min.css?ver=4.7.0"><!-- self-hosted Font Awesome 4.7.0 -->
     <link rel="stylesheet" href="<?php bloginfo('template_directory'); ?>/css/owl.carousel.min.css">
     <link rel="stylesheet" href="<?php bloginfo('template_directory'); ?>/css/style.css">

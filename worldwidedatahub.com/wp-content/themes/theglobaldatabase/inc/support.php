@@ -257,10 +257,26 @@ function woocommerce_template_loop_product_thumbnail(){
 
      global $product;
      ?>
-    <a href="<?php the_permalink(); ?>"><img src="<?php echo wp_get_attachment_url( $product->get_image_id() ); ?>" alt="<?php the_title(); ?>"/></a>
+    <?php
+    /*
+     * Responsive product image instead of the full-size original: srcset lets
+     * the browser pick a sharp size for the ~270px card; alt = product name.
+     */
+    $wwdh_alt = wp_strip_all_tags( get_the_title() );
+    if ( $product->get_image_id() ) {
+        $wwdh_img = wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'alt' => $wwdh_alt, 'loading' => 'lazy', 'decoding' => 'async', 'sizes' => '(max-width: 767px) 100vw, 300px' ) );
+    } else {
+        $wwdh_img = '<img src="' . esc_url( wc_placeholder_img_src( 'woocommerce_single' ) ) . '" alt="' . esc_attr( $wwdh_alt ) . '" loading="lazy">';
+    }
+    ?>
+    <a href="<?php the_permalink(); ?>"><?php echo $wwdh_img; // phpcs:ignore ?></a>
     <?php
 }
 add_action('woocommerce_before_shop_loop_item_title','woocommerce_template_loop_product_thumbnail');
+/* Keep responsive product images in proportion (they carry width/height attributes). */
+add_action( 'wp_head', function () {
+	echo '<style>.product-item-image img{height:auto;max-width:100%}</style>' . "\n";
+}, 99 );
 
 /*------------------sale discount offer here-------------------*/
 

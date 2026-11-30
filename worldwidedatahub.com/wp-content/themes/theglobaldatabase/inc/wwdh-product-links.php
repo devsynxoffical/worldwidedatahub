@@ -192,3 +192,24 @@ add_action( 'wp_head', function () {
 		. '.wwdh-more-hub{margin:12px 0 0}.wwdh-more-hub a{color:#fc6543;font-weight:600}'
 		. '@media(min-width:768px){.wwdh-more ul{grid-template-columns:1fr 1fr}}</style>' . "\n";
 }, 99 );
+
+/*
+ * Image alt fallback: product images with no alt text in the media library
+ * (gallery, related products, widgets) get the product name instead of an
+ * empty alt. Images that already have alt text are left unchanged.
+ */
+add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $attachment ) {
+	if ( isset( $attr['alt'] ) && '' !== trim( (string) $attr['alt'] ) ) {
+		return $attr;
+	}
+	$parent = $attachment ? (int) $attachment->post_parent : 0;
+	if ( $parent && 'product' === get_post_type( $parent ) ) {
+		$attr['alt'] = wp_strip_all_tags( get_the_title( $parent ) );
+	} elseif ( function_exists( 'is_product' ) && is_product() ) {
+		global $product;
+		if ( $product && is_a( $product, 'WC_Product' ) ) {
+			$attr['alt'] = wp_strip_all_tags( $product->get_name() );
+		}
+	}
+	return $attr;
+}, 10, 2 );
