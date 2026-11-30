@@ -194,7 +194,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-11-30-fonts-images' );
+	define( 'WWDH_CACHE_VER', '2026-11-30-schema-next5-ga4' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -282,6 +282,27 @@ function wwdh_priority_meta_map() {
 		'/product/united-arab-consumer-email-database/' => array(
 			'UAE Consumer Email List {Y} – Consumer Email Database',
 			'UAE consumer email list for marketing campaigns in Dubai, Abu Dhabi and across the Emirates. Updated {Y}. Request a free sample of the UAE email database.',
+		),
+		// Next 5 priority pages (30 Nov): USA, UK, Canada, Australia, Singapore.
+		'/product/united-states-consumer-email-database/' => array(
+			'USA Consumer Email List {Y} – US Consumer Database',
+			'US consumer email list for B2C campaigns: American consumer contacts with emails. Updated {Y}. Request a free sample of the USA consumer database first.',
+		),
+		'/product/united-kingdom-company-database-2/' => array(
+			'UK Business Email List {Y} – UK Company Database',
+			'UK business email list with British company names, business emails and phone numbers for B2B marketing. Updated {Y}. Request a free sample before you buy.',
+		),
+		'/product/canada-companies-database/' => array(
+			'Canada Business Email List {Y} – Company Database',
+			'Canada business email list with Canadian company names, emails and phone numbers for B2B outreach. Updated {Y}. Request a free sample before you buy.',
+		),
+		'/product/australia-consumer-email-database/' => array(
+			'Australia Email Database {Y} – Consumer Email List',
+			'Australia email database for B2C campaigns: Australian consumer email list with contact details. Updated {Y}. Request a free sample before you buy.',
+		),
+		'/product/singapore-company-database/' => array(
+			'Singapore Business Email List {Y} – Company Database',
+			'Singapore business email list with company names, business emails and phone numbers for B2B marketing. Updated {Y}. Request a free sample list.',
 		),
 	);
 }

@@ -31,6 +31,11 @@ function wwdh_faq_product_paths() {
 		'/product/forex-trading-database/',
 		'/product/mortgage-brokers-database/',
 		'/product/united-arab-consumer-email-database/',
+		'/product/united-states-consumer-email-database/',
+		'/product/united-kingdom-company-database-2/',
+		'/product/canada-companies-database/',
+		'/product/australia-consumer-email-database/',
+		'/product/singapore-company-database/',
 	);
 }
 

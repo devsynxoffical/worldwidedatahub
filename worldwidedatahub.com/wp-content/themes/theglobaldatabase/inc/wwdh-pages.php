@@ -210,3 +210,47 @@ add_action( 'wp_head', function () {
 		. '.wwdh-home-faq .wwdh-faq-a{padding:0 16px 14px;color:#444;line-height:1.6}.wwdh-home-faq .wwdh-faq-a a{color:#fc6543}'
 		. '</style>' . "\n";
 }, 99 );
+
+/*
+ * Organization structured data on the homepage. Uses Yoast's own @id
+ * (home_url('/#organization')), so if Yoast also outputs an Organization
+ * node Google merges them into one entity instead of seeing two companies.
+ * Logo, email and phone come from the same ACF options the header shows.
+ */
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	$org = array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'Organization',
+		'@id'      => home_url( '/#organization' ),
+		'name'     => 'WorldWide DataHub',
+		'url'      => home_url( '/' ),
+		'description' => 'Country-wise B2B email lists, company databases, consumer email lists and mobile number databases with instant download.',
+	);
+	if ( function_exists( 'get_field' ) ) {
+		$logo = trim( (string) get_field( 'logo', 'option' ) );
+		if ( $logo && filter_var( $logo, FILTER_VALIDATE_URL ) ) {
+			$org['logo'] = array( '@type' => 'ImageObject', 'url' => $logo );
+		}
+		$bar = get_field( 'top_bar', 'option' );
+		if ( is_array( $bar ) ) {
+			$cp = array( '@type' => 'ContactPoint', 'contactType' => 'sales' );
+			$email = trim( wp_strip_all_tags( (string) ( $bar['email'] ?? '' ) ) );
+			$phone = trim( wp_strip_all_tags( (string) ( $bar['phone'] ?? '' ) ) );
+			if ( is_email( $email ) ) {
+				$org['email'] = $email;
+				$cp['email']  = $email;
+			}
+			if ( '' !== $phone ) {
+				$org['telephone'] = $phone;
+				$cp['telephone']  = $phone;
+			}
+			if ( count( $cp ) > 2 ) {
+				$org['contactPoint'] = array( $cp );
+			}
+		}
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}, 30 );
