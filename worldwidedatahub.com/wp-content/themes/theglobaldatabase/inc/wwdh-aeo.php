@@ -284,3 +284,12 @@ add_action( 'wp_footer', function () {
 </script>
 	<?php
 }, 99 );
+
+/*
+ * Phones: keep every page exactly as wide as the screen. A stray "img{max-width:140%}"
+ * rule and a few negative-margin rows made the homepage and product pages wider
+ * than the viewport, which pushed the popup and content off the screen edge.
+ */
+add_action( 'wp_head', function () {
+	echo '<style>@media(max-width:767px){html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}img{max-width:100%!important;height:auto}.product-detail-features.row,.single-product .row{margin-left:0;margin-right:0}.single-product-updated-2020{right:0!important;max-width:40%}}</style>' . "\n";
+}, 99 );
