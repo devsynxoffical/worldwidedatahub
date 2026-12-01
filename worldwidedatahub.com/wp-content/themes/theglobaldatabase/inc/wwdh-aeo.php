@@ -235,3 +235,52 @@ add_action( 'wp_head', function () {
 		echo '<style>.wa_ask{display:inline-block;padding-left:10px;vertical-align:top}.wa_ask a{display:block;font-size:16px;border-radius:40px;text-decoration:none;background:#25d366;color:#fff!important;padding:8px 20px;font-weight:600}.wa_ask a:hover{background:#1da851;text-decoration:none}.wa_ask .fa{font-size:18px;margin-right:4px}@media(max-width:600px){.req_sample,.wa_ask{padding-left:0;margin-top:10px;display:block}.req_sample a,.wa_ask a{text-align:center}}</style>' . "\n";
 	}
 } );
+
+/* Always use HTTPS after the first secure visit (HSTS, this host only). */
+add_action( 'send_headers', function () {
+	if ( is_ssl() ) {
+		header( 'Strict-Transport-Security: max-age=31536000' );
+	}
+} );
+
+/*
+ * Sample-request popup (Popup Maker):
+ * - if a visitor closes the automatic popup twice without sending the form,
+ *   it does not open automatically again (for 30 days); after a sent form it
+ *   never auto-opens again. Clicking a "sample" button still opens it.
+ * - on phones the popup is kept inside the screen.
+ */
+add_action( 'wp_head', function () {
+	echo '<style>@media(max-width:600px){.pum-container.popmake{left:3vw!important;right:3vw!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;box-sizing:border-box!important;max-height:88vh;overflow-y:auto}.pum-container.popmake .pum-title{font-size:22px!important;line-height:1.25!important;padding-right:26px}.pum-container.popmake .pum-close{right:4px!important;top:4px!important}}</style>' . "\n";
+} );
+
+add_action( 'wp_footer', function () {
+	?>
+<script>
+(function ($) {
+	if (!$) { return; }
+	var K = 'wwdh_pop', TTL = 30 * 24 * 3600 * 1000, lastClick = 0;
+	function read() {
+		try {
+			var d = JSON.parse(localStorage.getItem(K) || '{}');
+			if (!d.t || Date.now() - d.t > TTL) { d = { c: 0, done: d.done ? 1 : 0, t: Date.now() }; }
+			return d;
+		} catch (e) { return { c: 0, done: 0, t: Date.now() }; }
+	}
+	function write(d) { try { localStorage.setItem(K, JSON.stringify(d)); } catch (e) {} }
+	document.addEventListener('click', function () { lastClick = Date.now(); }, true);
+	$(document).on('pumBeforeOpen', '.pum', function () {
+		var auto = Date.now() - lastClick > 1500, d = read();
+		if (auto && (d.done || d.c >= 2)) { $(this).addClass('preventOpen'); return; }
+		$(this).data('wwdhAuto', auto);
+	}).on('pumAfterClose', '.pum', function () {
+		var d = read();
+		if ($(this).find('.wpforms-confirmation-container, .wpforms-confirmation-container-full').length) { d.done = 1; }
+		else if ($(this).data('wwdhAuto')) { d.c = (d.c || 0) + 1; }
+		write(d);
+	});
+	$(document).on('wpformsAjaxSubmitSuccess', '.pum form', function () { var d = read(); d.done = 1; write(d); });
+})(window.jQuery);
+</script>
+	<?php
+}, 99 );
