@@ -30,3 +30,6 @@ error_log
 **/wp-content/wflogs/**
 **/wp-content/upgrade/**
 **/wp-content/upgrade-temp-backup/**
+
+# Project documents stay local, never pushed to GitHub
+docs/
