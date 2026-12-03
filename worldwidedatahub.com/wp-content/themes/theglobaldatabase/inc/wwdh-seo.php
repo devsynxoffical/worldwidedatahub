@@ -70,7 +70,7 @@ add_filter( 'wpseo_sitemap_exclude_author', function () {
 	return array();
 } );
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
-	return array_merge( (array) $ids, wwdh_noindex_page_ids() );
+	return array_values( array_unique( array_merge( (array) $ids, wwdh_noindex_page_ids(), wwdh_redirected_post_ids() ) ) );
 } );
 /* Never list 301-redirected URLs in Yoast XML sitemaps (prevents GSC redirect errors). */
 add_filter( 'wpseo_sitemap_entry', function ( $url ) {
@@ -200,6 +200,67 @@ add_action( 'template_redirect', function () {
 	}
 }, 1 );
 
+/*
+ * Resolve post IDs of all 301-redirected products/pages/posts (cached 12h)
+ * and exclude them from shop grids, category archives, carousels and search
+ * without needing wp-admin Draft edits. Direct URL visits still hit the 301
+ * in template_redirect above because singular queries are left untouched.
+ */
+function wwdh_redirected_post_ids() {
+	global $wpdb;
+	$cache_key = 'wwdh_redir_ids_' . md5( WWDH_CACHE_VER );
+	$ids       = get_transient( $cache_key );
+	if ( is_array( $ids ) ) {
+		return $ids;
+	}
+	$slugs = array();
+	foreach ( array_keys( wwdh_redirect_map() ) as $path ) {
+		$trim = trim( $path, '/' );
+		if ( 0 === strpos( $trim, 'product/' ) ) {
+			$slug = substr( $trim, 8 );
+		} else {
+			$slug = $trim;
+		}
+		if ( '' !== $slug && false === strpos( $slug, '/' ) ) {
+			$slugs[] = sanitize_title_for_query( $slug );
+		}
+	}
+	$slugs = array_values( array_unique( array_filter( $slugs ) ) );
+	if ( empty( $slugs ) ) {
+		set_transient( $cache_key, array(), 12 * HOUR_IN_SECONDS );
+		return array();
+	}
+	$placeholders = implode( ',', array_fill( 0, count( $slugs ), '%s' ) );
+	$sql          = $wpdb->prepare(
+		"SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('product','page','post') AND post_status = 'publish' AND post_name IN ($placeholders)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$slugs
+	);
+	$found = array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+	set_transient( $cache_key, $found, 12 * HOUR_IN_SECONDS );
+	return $found;
+}
+
+add_action( 'pre_get_posts', function ( $query ) {
+	if ( is_admin() || $query->is_singular() ) {
+		return;
+	}
+	$pt = $query->get( 'post_type' );
+	$is_shop_or_search = $query->is_search()
+		|| $query->is_post_type_archive( 'product' )
+		|| $query->is_tax( array( 'product_cat', 'product_tag' ) )
+		|| 'product' === $pt
+		|| ( is_array( $pt ) && in_array( 'product', $pt, true ) );
+	if ( ! $is_shop_or_search ) {
+		return;
+	}
+	$exclude = wwdh_redirected_post_ids();
+	if ( empty( $exclude ) ) {
+		return;
+	}
+	$current = (array) $query->get( 'post__not_in' );
+	$query->set( 'post__not_in', array_values( array_unique( array_merge( $current, $exclude ) ) ) );
+} );
+
 /* IndexNow key file (Bing etc.) served at /{key}.txt without a root file. */
 add_action( 'init', function () {
 	$key  = '9c340550dc224f03b33dad0bd9da36dd';
@@ -240,7 +301,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-03-month1-complete' );
+	define( 'WWDH_CACHE_VER', '2026-12-03-uk-hub-and-dupes' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {

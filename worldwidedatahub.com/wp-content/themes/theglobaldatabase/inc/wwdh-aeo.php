@@ -18,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 function wwdh_list_pages() {
 	return array(
 		'usa-email-list'                 => array( 'A', 'USA business email list', 'companies and business contacts in the United States', 'United States' ),
+		'uk-email-list'                  => array( 'A', 'UK business email list', 'companies and business contacts in the United Kingdom', 'United Kingdom' ),
 		'canada-email-list'              => array( 'A', 'Canada business email list', 'companies and business contacts in Canada', 'Canada' ),
 		'australia-email-list'           => array( 'An', 'Australia business email list', 'companies and business contacts in Australia', 'Australia' ),
 		'uae-email-list'                 => array( 'A', 'UAE email list', 'companies and business contacts in the United Arab Emirates', 'United Arab Emirates' ),

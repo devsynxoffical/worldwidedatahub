@@ -18,9 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* Country hub pages (keep in sync with wwdh_list_pages() in wwdh-aeo.php). */
 function wwdh_country_hubs() {
 	return array(
-		'usa'           => '/usa-email-list/',
-		'united states' => '/usa-email-list/',
-		'canada'        => '/canada-email-list/',
+		'usa'            => '/usa-email-list/',
+		'united states'  => '/usa-email-list/',
+		'uk'             => '/uk-email-list/',
+		'united kingdom' => '/uk-email-list/',
+		'canada'         => '/canada-email-list/',
 		'australia'     => '/australia-email-list/',
 		'france'        => '/france-email-list/',
 		'germany'       => '/germany-email-list/',

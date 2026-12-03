@@ -62,6 +62,7 @@ function wwdh_home_faq_items() {
 function wwdh_home_hubs_section() {
 	$hubs = array(
 		'/usa-email-list/'          => 'USA Business Email List',
+		'/uk-email-list/'           => 'UK Business Email List',
 		'/canada-email-list/'       => 'Canada Email List',
 		'/australia-email-list/'    => 'Australia Email List',
 		'/germany-email-list/'      => 'Germany Business Email List',
@@ -129,7 +130,7 @@ function wwdh_category_copy() {
 			'Business Email Lists & Company Databases by Country',
 			'Country-wise business email lists and company databases with company names, emails, phone numbers and addresses. Instant download. Request a free sample.',
 			'<p>Find a business email list or company database for the country you sell to. Each database lists companies with contact details such as business name, email address, phone number, address and website, so your sales and marketing team can start outreach straight away.</p>'
-			. '<p>Choose a region below, then open a country to see its record count and price. Every database can be checked with a free sample before you buy, and the file is delivered instantly by email after payment. Popular countries: <a href="' . esc_url( home_url( '/usa-email-list/' ) ) . '">USA</a>, <a href="' . esc_url( home_url( '/germany-email-list/' ) ) . '">Germany</a>, <a href="' . esc_url( home_url( '/france-email-list/' ) ) . '">France</a>, <a href="' . esc_url( home_url( '/uae-email-list/' ) ) . '">UAE</a>, <a href="' . esc_url( home_url( '/saudi-arabia-email-list/' ) ) . '">Saudi Arabia</a>.</p>',
+			. '<p>Choose a region below, then open a country to see its record count and price. Every database can be checked with a free sample before you buy, and the file is delivered instantly by email after payment. Popular countries: <a href="' . esc_url( home_url( '/usa-email-list/' ) ) . '">USA</a>, <a href="' . esc_url( home_url( '/uk-email-list/' ) ) . '">UK</a>, <a href="' . esc_url( home_url( '/germany-email-list/' ) ) . '">Germany</a>, <a href="' . esc_url( home_url( '/france-email-list/' ) ) . '">France</a>, <a href="' . esc_url( home_url( '/uae-email-list/' ) ) . '">UAE</a>, <a href="' . esc_url( home_url( '/saudi-arabia-email-list/' ) ) . '">Saudi Arabia</a>.</p>',
 		),
 		'global-consumer-data'  => array(
 			'Consumer Email Lists by Country | WorldWide DataHub',
