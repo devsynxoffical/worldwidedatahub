@@ -42,7 +42,7 @@ function wwdh_is_filtered_shop_url() {
 	}
 	foreach ( array_keys( $_GET ) as $key ) { // phpcs:ignore WordPress.Security.NonceVerification
 		$key = strtolower( (string) $key );
-		if ( in_array( $key, array( 'orderby', 'min_price', 'max_price', 'rating_filter', 'add-to-cart', 'product_view', 'per_page' ), true )
+		if ( in_array( $key, array( 'orderby', 'min_price', 'max_price', 'rating_filter', 'add-to-cart', 'remove_item', 'removed_item', 'add_to_wishlist', 'product_view', 'per_page' ), true )
 			|| 0 === strpos( $key, 'filter_' ) || 0 === strpos( $key, 'query_type_' ) ) {
 			return true;
 		}
@@ -71,6 +71,19 @@ add_filter( 'wpseo_sitemap_exclude_author', function () {
 } );
 add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
 	return array_merge( (array) $ids, wwdh_noindex_page_ids() );
+} );
+/* Never list 301-redirected URLs in Yoast XML sitemaps (prevents GSC redirect errors). */
+add_filter( 'wpseo_sitemap_entry', function ( $url ) {
+	if ( empty( $url['loc'] ) ) {
+		return $url;
+	}
+	$path = wp_parse_url( $url['loc'], PHP_URL_PATH );
+	if ( ! $path ) {
+		return $url;
+	}
+	$path = trailingslashit( strtolower( $path ) );
+	$map  = wwdh_redirect_map();
+	return isset( $map[ $path ] ) ? false : $url;
 } );
 
 /* 301 redirect map: old path => new path */
@@ -227,7 +240,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-03-merges-speed-ga4' );
+	define( 'WWDH_CACHE_VER', '2026-12-03-month1-complete' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -353,16 +366,77 @@ function wwdh_priority_meta( $index ) {
 	return str_replace( '{Y}', WWDH_DATA_YEAR, $map[ $path ][ $index ] );
 }
 
+/*
+ * Fallback SEO title & meta description for the ~970 non-priority products.
+ * Only applies when the URL is NOT in wwdh_priority_meta_map() AND has no
+ * manual Yoast title/description saved in wp-admin. Uses real product data
+ * (name, type, ACF record count, live price) and promotes the free sample.
+ */
+function wwdh_product_fallback_meta( $index ) {
+	if ( is_admin() || ! function_exists( 'is_product' ) || ! is_product() ) {
+		return null;
+	}
+	$post_id = get_queried_object_id();
+	if ( ! $post_id ) {
+		return null;
+	}
+	$meta_key = ( 0 === $index ) ? '_yoast_wpseo_title' : '_yoast_wpseo_metadesc';
+	if ( '' !== trim( (string) get_post_meta( $post_id, $meta_key, true ) ) ) {
+		return null;
+	}
+	$product = function_exists( 'wc_get_product' ) ? wc_get_product( $post_id ) : null;
+	if ( ! $product ) {
+		return null;
+	}
+	$short = function_exists( 'wwdh_faq_short_name' ) ? wwdh_faq_short_name( $product ) : wp_strip_all_tags( $product->get_name() );
+	$lower = strtolower( $short );
+
+	if ( 0 === $index ) {
+		if ( false !== strpos( $lower, 'consumer' ) ) {
+			$suffix = 'Consumer Email List';
+		} elseif ( false !== strpos( $lower, 'mobile' ) || false !== strpos( $lower, 'phone' ) || false !== strpos( $lower, 'whatsapp' ) ) {
+			$suffix = 'Mobile Number List';
+		} elseif ( false !== strpos( $lower, 'whois' ) ) {
+			$suffix = 'Domain Whois List';
+		} else {
+			$suffix = 'Business Email & Contact List';
+		}
+		return $short . ' ' . WWDH_DATA_YEAR . ' – ' . $suffix;
+	}
+
+	$records = function_exists( 'get_field' ) ? trim( wp_strip_all_tags( (string) get_field( 'product_record', $post_id ) ) ) : '';
+	$price   = (float) $product->get_price();
+	$desc    = $short . ' (' . WWDH_DATA_YEAR . ')';
+	if ( '' !== $records ) {
+		$desc .= ' – ' . $records;
+	}
+	$desc .= '. Instant download after one-time payment';
+	if ( $price > 0 && function_exists( 'get_woocommerce_currency_symbol' ) ) {
+		$sym   = html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' );
+		$desc .= ' (' . $sym . number_format( $price, 0 ) . ')';
+	}
+	$desc .= '. Request a free sample before you buy.';
+	return $desc;
+}
+
 foreach ( array( 'wpseo_title', 'wpseo_opengraph_title', 'wpseo_twitter_title' ) as $wwdh_hook ) {
 	add_filter( $wwdh_hook, function ( $value ) {
 		$v = wwdh_priority_meta( 0 );
-		return null === $v ? $value : $v;
+		if ( null !== $v ) {
+			return $v;
+		}
+		$fb = wwdh_product_fallback_meta( 0 );
+		return null === $fb ? $value : $fb;
 	}, 20 );
 }
 foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $wwdh_hook ) {
 	add_filter( $wwdh_hook, function ( $value ) {
 		$v = wwdh_priority_meta( 1 );
-		return null === $v ? $value : $v;
+		if ( null !== $v ) {
+			return $v;
+		}
+		$fb = wwdh_product_fallback_meta( 1 );
+		return null === $fb ? $value : $fb;
 	}, 20 );
 }
 unset( $wwdh_hook );

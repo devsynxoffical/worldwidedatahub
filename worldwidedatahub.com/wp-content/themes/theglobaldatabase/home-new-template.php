@@ -923,6 +923,7 @@ get_header();
       </div>
     </div>                     
   </section>
+  <?php if ( function_exists( 'wwdh_home_hubs_section' ) ) { wwdh_home_hubs_section(); } ?>
   <?php if ( function_exists( 'wwdh_home_faq' ) ) { wwdh_home_faq(); } ?>
   <section class="footer-above-section">
     <div class="global-database-wraper">
@@ -931,7 +932,7 @@ get_header();
         <?php if( have_rows('the_global_database') ): ?>
         <?php while ( have_rows('the_global_database') ) : the_row(); ?>
           <div class="col-md-5 offset-md-1 col-sm-12 d-lg-none d-md-none d-sm-block d-xs-block">
-            <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/global-database.svg" alt="" width="100%">
+            <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/global-database.svg" alt="Global business and consumer contact databases" width="100%">
           </div>          
           <div class="col-md-6 col-sm-12">
             <h2 class="mb-15"> <?php the_sub_field('heading'); ?> </h2>
@@ -939,7 +940,7 @@ get_header();
             <a href="https://worldwidedatahub.com/contact-us/"  class="orange-btn sample_request"> Request A Sample Data </a>
           </div>
           <div class="col-md-5 offset-md-1 col-sm-12 d-sm-none d-none d-md-block d-lg-block">
-            <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/global-database.svg" alt="" width="100%">
+            <img src="<?php echo home_url('/wp-content/themes/theglobaldatabase'); ?>/img/global-database.svg" alt="Global business and consumer contact databases" width="100%">
           </div>
           <div class="clearfix"></div>
           <?php 

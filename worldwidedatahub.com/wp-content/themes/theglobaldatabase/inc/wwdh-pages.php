@@ -58,6 +58,46 @@ function wwdh_home_faq_items() {
 	);
 }
 
+/* Called from home-new-template.php, right above wwdh_home_faq(). */
+function wwdh_home_hubs_section() {
+	$hubs = array(
+		'/usa-email-list/'          => 'USA Business Email List',
+		'/canada-email-list/'       => 'Canada Email List',
+		'/australia-email-list/'    => 'Australia Email List',
+		'/germany-email-list/'      => 'Germany Business Email List',
+		'/france-email-list/'       => 'France Email List',
+		'/netherlands-email-list/'  => 'Netherlands Email List',
+		'/spain-email-list/'        => 'Spain Email List',
+		'/uae-email-list/'          => 'UAE Email List',
+		'/dubai-companies-list/'    => 'Dubai Companies List',
+		'/saudi-arabia-email-list/' => 'Saudi Arabia Email List',
+		'/singapore-email-list/'    => 'Singapore Email List',
+		'/brazil-email-list/'       => 'Brazil Email List',
+		'/thailand-email-list/'     => 'Thailand Email List',
+	);
+	$cats = array(
+		'/product-category/global-business-data/'         => 'Business Email Databases',
+		'/product-category/global-consumer-data/'         => 'Consumer Email Databases',
+		'/product-category/special-database/'             => 'Industry & Special Databases',
+		'/product-category/whois-database/'               => 'Whois Domain Databases',
+		'/whatsapp-mobile-number-database-free-download/' => 'WhatsApp & Mobile Number Lists',
+		'/buy-email-list/'                                => 'Buy Custom B2B Email Lists',
+	);
+	echo '<section class="wwdh-home-hubs"><div class="container">';
+	echo '<h2 class="text-center">Browse B2B Email Lists &amp; Databases by Country</h2>';
+	echo '<p class="wwdh-hubs-sub text-center">One-time purchase, instant email download, and a free sample before you buy.</p>';
+	echo '<div class="wwdh-hubs-grid">';
+	foreach ( $hubs as $path => $label ) {
+		echo '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a>';
+	}
+	echo '</div>';
+	echo '<div class="wwdh-cats-row">';
+	foreach ( $cats as $path => $label ) {
+		echo '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . ' &rarr;</a>';
+	}
+	echo '</div></div></section>';
+}
+
 /* Called from home-new-template.php, just above the footer section. */
 function wwdh_home_faq() {
 	$items = wwdh_home_faq_items();
@@ -209,6 +249,16 @@ add_action( 'wp_head', function () {
 	echo '<style>'
 		. '.wwdh-cat-intro{max-width:900px;margin:0 auto;color:#444;line-height:1.7;font-size:15px}'
 		. '.wwdh-cat-intro p{margin:0 0 12px}.wwdh-cat-intro a{color:#fc6543;font-weight:600}'
+		. '.wwdh-home-hubs{padding:40px 0 32px;background:#fff;border-top:1px solid #eef0f3}'
+		. '.wwdh-home-hubs .container{max-width:1040px}'
+		. '.wwdh-home-hubs h2{font-size:26px;margin:0 0 8px;color:#0b1a3a}'
+		. '.wwdh-hubs-sub{margin:0 0 22px;color:#5b6573;font-size:15px}'
+		. '.wwdh-hubs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 22px}'
+		. '.wwdh-hubs-grid a{display:block;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;color:#0b1a3a;font-size:14px;font-weight:600;text-decoration:none;background:#f9fafb}'
+		. '.wwdh-hubs-grid a:hover{border-color:#fc6543;color:#fc6543;background:#fff}'
+		. '.wwdh-cats-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;padding-top:14px;border-top:1px solid #eef0f3}'
+		. '.wwdh-cats-row a{color:#fc6543;font-size:14px;font-weight:600;text-decoration:none}'
+		. '.wwdh-cats-row a:hover{text-decoration:underline}'
 		. '.wwdh-home-faq{padding:40px 0 30px}.wwdh-home-faq .container{max-width:900px}'
 		. '.wwdh-home-faq h2{font-size:26px;margin:0 0 18px;color:#0b1a3a}'
 		. '.wwdh-home-faq details{border:1px solid #e5e7eb;border-radius:8px;margin:0 0 10px;background:#fff}'
@@ -262,4 +312,20 @@ add_action( 'wp_head', function () {
 		}
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+
+	/* WebSite structured data with product SearchAction, merged with Yoast via @id. */
+	$site = array(
+		'@context'        => 'https://schema.org',
+		'@type'           => 'WebSite',
+		'@id'             => home_url( '/#website' ),
+		'url'             => home_url( '/' ),
+		'name'            => 'WorldWide DataHub',
+		'publisher'       => array( '@id' => home_url( '/#organization' ) ),
+		'potentialAction' => array(
+			'@type'       => 'SearchAction',
+			'target'      => home_url( '/?s={search_term_string}&post_type=product' ),
+			'query-input' => 'required name=search_term_string',
+		),
+	);
+	echo '<script type="application/ld+json">' . wp_json_encode( $site, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }, 30 );
