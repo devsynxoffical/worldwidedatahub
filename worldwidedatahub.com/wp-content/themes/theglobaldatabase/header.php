@@ -27,7 +27,9 @@
     <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/fonts/mulish-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/fonts/fonts.css?ver=5.3.0"><!-- self-hosted Muli + Staatliches (was Google Fonts) -->
     <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() ); ?>/css/vendor/font-awesome/css/font-awesome.min.css?ver=4.7.0"><!-- self-hosted Font Awesome 4.7.0 -->
+    <?php if ( is_front_page() || is_page_template( array( 'frontpage.php', 'home-new-template.php', 'home-template.php' ) ) ) : ?>
     <link rel="stylesheet" href="<?php bloginfo('template_directory'); ?>/css/owl.carousel.min.css">
+    <?php endif; ?>
     <link rel="stylesheet" href="<?php bloginfo('template_directory'); ?>/css/style.css">
     <link rel="stylesheet" href="<?php bloginfo('template_directory'); ?>/css/responsive.css">    
 	
@@ -70,14 +72,23 @@
 })(window,document);
 </script>	
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CJ4X3TPFBN"></script>
+<!-- Google tag (gtag.js): skip if Site Kit / another plugin already loaded G-CJ4X3TPFBN to prevent duplicate pageviews -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-CJ4X3TPFBN');
+(function(w,d){
+  var id = 'G-CJ4X3TPFBN';
+  w.dataLayer = w.dataLayer || [];
+  if (typeof w.gtag !== 'function') {
+    w.gtag = function(){ w.dataLayer.push(arguments); };
+  }
+  if (!d.querySelector('script[src*="' + id + '"]')) {
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    d.head.appendChild(s);
+    w.gtag('js', new Date());
+    w.gtag('config', id);
+  }
+})(window,document);
 </script>
 	  
   </head>

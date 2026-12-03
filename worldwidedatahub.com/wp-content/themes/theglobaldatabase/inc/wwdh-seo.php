@@ -113,8 +113,8 @@ function wwdh_redirect_map() {
 		'/product/finland-companies-database/' => '/product/finland-company-database-2/',
 		'/product/finland-company-database/' => '/product/finland-company-database-2/',
 		'/product/macedonia-company-database-2/' => '/product/macedonia-company-database/',
-		'/product/netherlands-antilles-company-database/' => '/product/netherlands-companies-database-2/',
-		'/product/netherlands-antilles-business-email-database/' => '/product/netherlands-companies-database-2/',
+		'/product/netherlands-antilles-company-database/' => '/product/netherlands-companies-database/',
+		'/product/netherlands-antilles-business-email-database/' => '/product/netherlands-companies-database/',
 		'/product/puerto-rico-company-database-2/' => '/product/puerto-rico-company-database/',
 		'/product/serbia-company-database/' => '/product/serbia-company-database-2/',
 		'/product/spain-company-database/' => '/product/spain-company-database-2-2/',
@@ -132,6 +132,39 @@ function wwdh_redirect_map() {
 		'/product/switzerland-company-database-mobile-numbers-email-list-copy/'   => '/product/switzerland-companies-database/',
 		'/product/switzerland-company-database-mobile-numbers-email-list-copy-2/' => '/product/switzerland-companies-database/',
 		'/product/uzbekistan-companies-database-list-including-updated-names-mobile-numbers-company-name-email-address-and-more-copy/' => '/product/uzbekistan-company-database/',
+		// Duplicate product merges (round 2, 3 Dec: 31 groups; UK already merged above).
+		'/product/germany-companies-database/'         => '/product/germany-company-database/',
+		'/product/netherlands-companies-database-2/'   => '/product/netherlands-companies-database/',
+		'/product/switzerland-companies-database-2/'   => '/product/switzerland-companies-database/',
+		'/product/new-zealand-company-database/'       => '/product/new-zealand-companies-database/',
+		'/product/new-zealand-company-database-2/'     => '/product/new-zealand-companies-database/',
+		'/product/south-africa-company-database/'      => '/product/south-africa-companies-database/',
+		'/product/south-africa-company-database-2/'    => '/product/south-africa-companies-database/',
+		'/product/singapore-companies-database/'       => '/product/singapore-company-database/',
+		'/product/spain-companies-database/'           => '/product/spain-company-database-2-2/',
+		'/product/hungary-companies-database-2/'       => '/product/hungary-companies-database/',
+		'/product/albania-company-database/'           => '/product/albania-companies-database/',
+		'/product/argentina-company-database/'         => '/product/argentina-companies-database/',
+		'/product/austria-companies-database/'         => '/product/austria-company-database-2/',
+		'/product/bahrain-company-database/'           => '/product/bahrain-companies-database/',
+		'/product/iraq-company-database/'              => '/product/iraq-companies-database/',
+		'/product/afghanistan-company-database/'       => '/product/afghanistan-companies-database/',
+		'/product/yemen-companies-database/'           => '/product/yemen-company-database/',
+		'/product/pakistan-company-database/'          => '/product/pakistan-companies-database/',
+		'/product/egypt-company-database/'             => '/product/egypt-companies-database/',
+		'/product/jordan-company-database/'            => '/product/jordan-companies-database/',
+		'/product/kenya-company-database/'             => '/product/kenya-companies-database/',
+		'/product/indonesia-company-database/'         => '/product/indonesia-companies-database/',
+		'/product/portugal-companies-database/'        => '/product/portugal-company-database-2/',
+		'/product/poland-company-database-2/'          => '/product/poland-companies-database/',
+		'/product/romania-companies-database/'         => '/product/romania-company-database/',
+		'/product/greece-companies-database/'          => '/product/greece-company-database-2/',
+		'/product/turkey-company-database/'            => '/product/turkey-companies-database/',
+		'/product/denmark-company-database/'           => '/product/denmark-companies-database/',
+		'/product/ethiopia-companies-database/'        => '/product/ethiopia-company-database/',
+		'/product/iran-company-database/'              => '/product/iran-companies-database/',
+		'/product/kuwait-company-database/'            => '/product/kuwait-companies-database/',
+		'/saudi-arabia-companies-email-list/'          => '/saudi-arabia-email-list/',
 		// Junk pages that were set to draft.
 		'/hello-world/' => '/blog/',
 		'/brizy-1926/'  => '/',
@@ -194,7 +227,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-03-seo-gaps' );
+	define( 'WWDH_CACHE_VER', '2026-12-03-merges-speed-ga4' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {

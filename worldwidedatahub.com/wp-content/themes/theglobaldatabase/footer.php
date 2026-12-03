@@ -83,12 +83,15 @@
   <?php wp_footer(); ?>
 
 
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+  <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+  <?php if ( is_front_page() || is_page_template( array( 'frontpage.php', 'home-new-template.php', 'home-template.php' ) ) ) : ?>
   <script src="<?php bloginfo('template_directory'); ?>/js/owl.carousel.js"></script>
+  <?php endif; ?>
   <script src="<?php bloginfo('template_directory'); ?>/js/template.js"></script>
   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script> -->
 
+  <?php if ( is_front_page() || is_page_template( array( 'frontpage.php', 'home-new-template.php', 'home-template.php' ) ) ) : ?>
   <script>
   $('.ads-slider').owlCarousel({
       
@@ -134,6 +137,7 @@
       }
   })      
   </script>
+  <?php endif; ?>
 
 
 <script src="<?php bloginfo('template_directory'); ?>/js/jquery.cookie.js"></script>
