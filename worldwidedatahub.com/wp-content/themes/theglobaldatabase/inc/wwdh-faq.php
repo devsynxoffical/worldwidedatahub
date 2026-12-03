@@ -90,10 +90,19 @@ function wwdh_faq_items( $product ) {
 		);
 	}
 
-	$items[] = array(
-		'Can I use this data for email and SMS marketing?',
-		'Yes, for lawful business-to-business marketing. You are responsible for following the rules that apply where you send messages, such as GDPR and PECR in Europe and the UK or CAN-SPAM in the US. Identify yourself clearly and include an easy opt-out in every message.',
-	);
+	$is_consumer = ( false !== stripos( $short, 'consumer' ) )
+		|| has_term( 'global-consumer-data', 'product_cat', $product->get_id() );
+	if ( $is_consumer ) {
+		$items[] = array(
+			'Can I use this consumer data for email marketing?',
+			'Yes, provided you follow the consumer marketing rules in the country you target. Rules for emailing or messaging individuals are stricter than for businesses: in the EU and UK (GDPR and PECR) you generally need prior consent, and in the US (CAN-SPAM) you must identify yourself clearly and include a working opt-out in every message.',
+		);
+	} else {
+		$items[] = array(
+			'Can I use this data for email and SMS marketing?',
+			'Yes, for lawful business-to-business marketing. You are responsible for following the rules that apply where you send messages, such as GDPR and PECR in Europe and the UK or CAN-SPAM in the US. Identify yourself clearly and include an easy opt-out in every message.',
+		);
+	}
 	return $items;
 }
 

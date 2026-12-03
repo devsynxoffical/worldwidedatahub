@@ -103,11 +103,17 @@ function wwdh_category_copy() {
 			'<p>Special databases are contact lists built around an industry, profession or interest rather than a single country, for example forex traders, mortgage brokers, doctors, stock investors and boat owners. Open a database to see its fields, record count and price.</p>'
 			. '<p>Every list can be checked with a free sample before you buy, and the file is delivered instantly by email after payment.</p>',
 		),
-		'whois-database'        => array(
+		'whois-database'          => array(
 			'Whois Database by Country | Domain Registration Data',
 			'Country-wise Whois databases of registered domains and their public registration details. Instant download after payment. Request a free sample.',
 			'<p>Whois databases list registered domain names by country together with the public registration details published for them. They are used for market research, lead generation and finding new websites in a market.</p>'
 			. '<p>Open a country to see what is included and the price, and request a free sample before you buy. Use Whois contact data in line with the privacy rules of the country concerned.</p>',
+		),
+		'mobile-number-databases' => array(
+			'Mobile Number Databases & Phone Number Lists by Country',
+			'Country-wise mobile number databases and business phone number lists for SMS and telemarketing campaigns. Instant download. Request a free sample.',
+			'<p>Browse country-wise mobile number databases and business phone lists for SMS marketing, telemarketing and B2B outreach. Popular lists include <a href="' . esc_url( home_url( '/product/saudi-arabia-companies-database/' ) ) . '">Saudi Arabia</a>, <a href="' . esc_url( home_url( '/product/qatar-mobile-numbers-database/' ) ) . '">Qatar</a>, <a href="' . esc_url( home_url( '/product/afghanistan-companies-database/' ) ) . '">Afghanistan</a> and our <a href="' . esc_url( home_url( '/whatsapp-mobile-number-database-free-download/' ) ) . '">WhatsApp mobile number database</a>. Request a free sample before you buy.</p>'
+			. '<p><strong>Use mobile numbers lawfully.</strong> Follow SMS, WhatsApp and telemarketing rules in each country you target, including do-not-call registries, sender identification and consent requirements under GDPR, PECR, TCPA or local telecom regulations.</p>',
 		),
 	);
 }
@@ -151,6 +157,9 @@ function wwdh_current_category_copy() {
 	$copy = wwdh_category_copy();
 	if ( isset( $copy[ $term->slug ] ) ) {
 		return $copy[ $term->slug ];
+	}
+	if ( in_array( $term->slug, array( 'mobile-number-database', 'mobile-numbers-database', 'mobile-database', 'mobile-number-lists' ), true ) ) {
+		return $copy['mobile-number-databases'];
 	}
 	return wwdh_regional_copy( $term );
 }
