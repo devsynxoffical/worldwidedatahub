@@ -39,6 +39,37 @@ function wwdh_product_is_consumer( $product ) {
 	return ( false !== strpos( $name, 'consumer' ) ) || has_term( 'global-consumer-data', 'product_cat', $product->get_id() );
 }
 
+/*
+ * Unique market & use-case context for the Priority 20 products (Month 2,
+ * SEO plan section 5). Adds non-templated regional/sector guidance without
+ * fabricating record counts or accuracy statistics.
+ */
+function wwdh_priority_product_context( $product ) {
+	$path = trailingslashit( strtolower( (string) wp_parse_url( get_permalink( $product->get_id() ), PHP_URL_PATH ) ) );
+	$map  = array(
+		'/product/russia-companies-database/' => 'Used by B2B exporters, logistics providers, industrial suppliers and market researchers targeting Russian enterprises across Moscow, Saint Petersburg, Kazan, Novosibirsk and Yekaterinburg. Supports email, phone and CRM prospecting across manufacturing, energy, IT and wholesale trade.',
+		'/product/russia-business-email-database/' => 'Built for B2B email outreach to Russian companies and commercial decision-makers. Filter records by city, industry or company size in Excel or your CRM before launching targeted trade or partnership campaigns.',
+		'/product/iraq-companies-database/' => 'Designed for B2B suppliers, construction contractors, trading houses and energy-sector service firms reaching companies in Baghdad, Basra, Erbil and Sulaymaniyah with business emails and phone numbers.',
+		'/product/afghanistan-companies-database/' => 'Used by regional distributors, telecom and logistics partners, NGOs and B2B exporters looking for business phone numbers, mobile contacts and company emails across Kabul, Herat, Mazar-i-Sharif and Kandahar.',
+		'/product/qatar-mobile-numbers-database/' => 'Tailored for B2B sales teams, real estate agencies, event organisers and service providers running phone or SMS outreach in Doha, Al Wakrah and Al Khor. Always check Qatar telecom and consent rules before sending bulk SMS.',
+		'/product/saudi-arabia-companies-database/' => 'Built for B2B sales, Vision 2030 contractors, SaaS vendors and exporters targeting companies across Riyadh, Jeddah, Dammam and Khobar. Pair with our <a href="' . esc_url( home_url( '/saudi-arabia-email-list/' ) ) . '">Saudi Arabia Email List hub</a> for custom industry segments.',
+		'/product/germany-company-database/' => 'Ideal for DACH-region B2B outreach across Berlin, Munich, Hamburg, Frankfurt and Stuttgart. Suitable for SaaS, industrial manufacturing, engineering and wholesale teams; ensure campaigns follow EU GDPR and German UWG rules.',
+		'/product/netherlands-companies-database/' => 'Built for Benelux B2B prospecting across Amsterdam, Rotterdam, Utrecht and Eindhoven. Useful for logistics, fintech, SaaS and trade companies running GDPR-compliant B2B outreach.',
+		'/product/france-companies-database/' => 'Supports B2B lead generation across Paris, Lyon, Marseille, Toulouse and Lille. Ideal for software, consulting and export teams targeting French enterprises under EU GDPR and CNIL B2B guidelines.',
+		'/product/yemen-company-database/' => 'Used by regional trading companies, shipping firms and B2B wholesalers connecting with businesses in Sanaa, Aden and Taiz using company phone numbers, mobile contacts and emails.',
+		'/product/pakistan-companies-database/' => 'Built for B2B outreach across Karachi, Lahore, Islamabad, Faisalabad and Sialkot covering textiles, IT services, manufacturing, pharmaceuticals and trade.',
+		'/product/forex-trading-database/' => 'Designed for regulated brokerages, trading-education platforms, signal providers and fintech SaaS teams reaching active forex and CFD market participants. Always follow financial-promotion and marketing rules in each recipient&rsquo;s country.',
+		'/product/mortgage-brokers-database/' => 'Tailored for wholesale lenders, CRM vendors, title companies and B2B fintech providers pitching licensed mortgage brokers and loan officers. Segment by region before launching outreach.',
+		'/product/united-arab-consumer-email-database/' => 'Organised for B2C retail, hospitality, real estate and e-commerce campaigns targeting consumers in Dubai, Abu Dhabi and Sharjah. Follow UAE Personal Data Protection Law (PDPL) consent and opt-out rules.',
+		'/product/united-states-consumer-email-database/' => 'Used for B2C direct marketing, retail promotions and regional campaigns across US states. Ensure every campaign complies with the US CAN-SPAM Act (accurate header, physical address and working opt-out).',
+		'/product/united-kingdom-company-database-2/' => 'Built for B2B prospecting across London, Manchester, Birmingham, Leeds, Glasgow and Edinburgh. Corporate B2B outreach in the UK is governed by UK GDPR and PECR; see our <a href="' . esc_url( home_url( '/uk-email-list/' ) ) . '">UK Business Email List hub</a> for custom slices.',
+		'/product/canada-companies-database/' => 'Supports B2B sales and partnership outreach across Toronto, Vancouver, Montreal, Calgary and Ottawa. Review Canada&rsquo;s Anti-Spam Legislation (CASL) B2B exemptions before emailing.',
+		'/product/australia-consumer-email-database/' => 'Used for B2C campaigns across Sydney, Melbourne, Brisbane, Perth and Adelaide. Ensure consent and unsubscribe compliance under the Australian Spam Act 2003.',
+		'/product/singapore-company-database/' => 'Ideal for APAC B2B outreach targeting enterprises, regional headquarters, fintech and trading firms in Singapore. Observe Singapore PDPA and Do Not Call (DNC) rules for phone and SMS campaigns.',
+	);
+	return isset( $map[ $path ] ) ? $map[ $path ] : '';
+}
+
 add_action( 'woocommerce_after_single_product_summary', function () {
 	global $product;
 	if ( ! $product || ! is_a( $product, 'WC_Product' ) ) {
@@ -87,9 +118,14 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 		$compliance = 'Lawful use: Intended for compliant business outreach. Follow applicable rules where you send campaigns (GDPR/PECR in the EU and UK, CAN-SPAM in the US, and local telecom/DND rules for phone and SMS) and honour opt-outs promptly.';
 	}
 
+	$context = wwdh_priority_product_context( $product );
+
 	echo '<section class="wwdh-facts-sec" aria-labelledby="wwdh-facts-title">';
 	echo '<h2 id="wwdh-facts-title">' . esc_html( $short ) . ' &mdash; Key Facts</h2>';
 	echo '<p class="wwdh-facts-intro">' . esc_html( $summary ) . '</p>';
+	if ( '' !== $context ) {
+		echo '<p class="wwdh-facts-intro">' . wp_kses_post( $context ) . '</p>';
+	}
 	echo '<table class="wwdh-facts-tbl"><tbody>';
 	foreach ( $facts as $label => $val ) {
 		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . esc_html( $val ) . '</td></tr>';

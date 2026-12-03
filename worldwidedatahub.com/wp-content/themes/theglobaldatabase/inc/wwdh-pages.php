@@ -242,6 +242,146 @@ add_action( 'woocommerce_archive_description', function () {
 	echo '<div class="wwdh-cat-intro">' . wp_kses_post( $c[2] ) . '</div>';
 }, 20 );
 
+/* Category FAQs + FAQPage schema below the product grid (page 1 only, Month 2). */
+function wwdh_category_faq_items( $term ) {
+	if ( ! $term || empty( $term->slug ) ) {
+		return array();
+	}
+	$fields = function_exists( 'wwdh_data_fields' ) ? implode( ', ', wwdh_data_fields() ) : 'Business Name, Email ID, Phone No., Address';
+	$sample = esc_url( site_url( 'contact-us' ) );
+	$slug   = $term->slug;
+	if ( in_array( $slug, array( 'mobile-number-database', 'mobile-numbers-database', 'mobile-database', 'mobile-number-lists' ), true ) ) {
+		$slug = 'mobile-number-databases';
+	}
+
+	$map = array(
+		'global-business-data' => array(
+			array(
+				'What is included in a country business email database?',
+				'Each country database contains structured B2B company records with fields such as ' . esc_html( $fields ) . '. Open any country page to see its listed record count and one-time price.',
+			),
+			array(
+				'Can I preview a free sample before buying a business email list?',
+				'Yes. Click <strong>Request sample</strong> on any product page or use our <a href="' . $sample . '">contact form</a> to receive sample rows before ordering.',
+			),
+			array(
+				'Are these business email lists a one-time purchase?',
+				'Yes. Every database is sold as a one-time payment with instant email delivery and no recurring subscription.',
+			),
+			array(
+				'Can I use B2B email databases under GDPR, PECR and CAN-SPAM?',
+				'Yes, for lawful B2B outreach. Follow the rules in the country you contact: identify your business clearly, ensure relevance to the recipient&rsquo;s business role, and include an easy opt-out in every message.',
+			),
+		),
+		'global-consumer-data' => array(
+			array(
+				'How are consumer email lists organised?',
+				'Consumer email lists are grouped by region and country for B2C campaigns. Open any country page to see its listed volume, one-time price and sample option.',
+			),
+			array(
+				'Can I request a free sample of a consumer email list?',
+				'Yes. Click <strong>Request sample</strong> on any country consumer page or submit our <a href="' . $sample . '">contact form</a> before purchasing.',
+			),
+			array(
+				'What privacy laws apply to consumer email marketing?',
+				'Consumer rules are stricter than B2B. Under EU GDPR, UK GDPR and PECR you generally need prior opt-in consent before emailing individuals; under US CAN-SPAM you must include accurate sender details and an easy unsubscribe link.',
+			),
+		),
+		'special-database' => array(
+			array(
+				'What types of niche and industry databases are available?',
+				'Special databases focus on specific professions, industries or buyer segments — including forex traders, mortgage brokers, doctors, real estate professionals, investors and more.',
+			),
+			array(
+				'How do I check the fields and format of a niche list?',
+				'Open any database page to see the listed record count and price, then request a <a href="' . $sample . '">free sample</a> to inspect the columns in Excel or CSV.',
+			),
+			array(
+				'How fast is delivery after checkout?',
+				'Delivery is instant. Once your one-time card payment is confirmed, you receive a download link by email.',
+			),
+		),
+		'whois-database' => array(
+			array(
+				'What is a country Whois database?',
+				'A Whois database compiles registered domain names by country along with publicly published registration details, used by agencies, web developers and B2B researchers.',
+			),
+			array(
+				'Can I inspect a sample Whois file before buying?',
+				'Yes. Request a <a href="' . $sample . '">free sample</a> on any Whois product page to review the columns and format before purchase.',
+			),
+			array(
+				'How should Whois contact data be used?',
+				'Always use Whois data in accordance with local privacy and electronic-communications rules in the target country, and honour opt-out requests promptly.',
+			),
+		),
+		'mobile-number-databases' => array(
+			array(
+				'Which countries have mobile number and phone lists?',
+				'We offer country-wise business phone and mobile number lists across the Middle East, Asia, Europe, Africa and the Americas, including high-demand lists for <a href="' . esc_url( home_url( '/product/saudi-arabia-companies-database/' ) ) . '">Saudi Arabia</a>, <a href="' . esc_url( home_url( '/product/qatar-mobile-numbers-database/' ) ) . '">Qatar</a> and <a href="' . esc_url( home_url( '/product/afghanistan-companies-database/' ) ) . '">Afghanistan</a>.',
+			),
+			array(
+				'Can I get a free sample of a mobile number list?',
+				'Yes. Request a free sample on any product page or via our <a href="' . $sample . '">contact form</a> before buying.',
+			),
+			array(
+				'What rules apply to SMS and telemarketing campaigns?',
+				'You must comply with local telecom, do-not-call (DND/TPS) and consent laws in every destination country, including GDPR/PECR in Europe and the UK and TCPA in the United States.',
+			),
+		),
+	);
+
+	if ( isset( $map[ $slug ] ) ) {
+		return $map[ $slug ];
+	}
+
+	if ( ! empty( $term->parent ) ) {
+		$parent = get_term( (int) $term->parent, 'product_cat' );
+		if ( $parent && ! is_wp_error( $parent ) && isset( $map[ $parent->slug ] ) ) {
+			return $map[ $parent->slug ];
+		}
+	}
+	return array();
+}
+
+add_action( 'woocommerce_after_shop_loop', function () {
+	if ( ! function_exists( 'is_product_category' ) || ! is_product_category() || is_paged() ) {
+		return;
+	}
+	$term  = get_queried_object();
+	$items = wwdh_category_faq_items( $term );
+	if ( empty( $items ) ) {
+		return;
+	}
+	echo '<section class="wwdh-cat-faq"><div class="wwdh-cat-faq-inner">';
+	echo '<h2>Frequently asked questions &mdash; ' . esc_html( $term->name ) . '</h2>';
+	foreach ( $items as $i => $qa ) {
+		echo '<details' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $qa[0] ) . '</summary><div class="wwdh-faq-a">' . wp_kses_post( $qa[1] ) . '</div></details>';
+	}
+	echo '<p class="wwdh-cat-hubs-bar"><strong>Popular country hubs:</strong> '
+		. '<a href="' . esc_url( home_url( '/usa-email-list/' ) ) . '">USA</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/uk-email-list/' ) ) . '">UK</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/canada-email-list/' ) ) . '">Canada</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/australia-email-list/' ) ) . '">Australia</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/germany-email-list/' ) ) . '">Germany</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/france-email-list/' ) ) . '">France</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/netherlands-email-list/' ) ) . '">Netherlands</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/uae-email-list/' ) ) . '">UAE</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/saudi-arabia-email-list/' ) ) . '">Saudi Arabia</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/singapore-email-list/' ) ) . '">Singapore</a>'
+		. '</p></div></section>';
+
+	$schema = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+	foreach ( $items as $qa ) {
+		$schema['mainEntity'][] = array(
+			'@type'          => 'Question',
+			'name'           => $qa[0],
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $qa[1] ) ),
+		);
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}, 25 );
+
 add_action( 'wp_head', function () {
 	$is_cat = function_exists( 'is_product_category' ) && is_product_category();
 	if ( ! is_front_page() && ! $is_cat ) {
@@ -268,6 +408,16 @@ add_action( 'wp_head', function () {
 		. '.wwdh-home-faq summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#fc6543}'
 		. '.wwdh-home-faq details[open] summary:after{content:"\2212"}'
 		. '.wwdh-home-faq .wwdh-faq-a{padding:0 16px 14px;color:#444;line-height:1.6}.wwdh-home-faq .wwdh-faq-a a{color:#fc6543}'
+		. '.wwdh-cat-faq{margin:36px 0 20px;padding:24px 20px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px}'
+		. '.wwdh-cat-faq-inner{max-width:900px;margin:0 auto}'
+		. '.wwdh-cat-faq h2{font-size:22px;margin:0 0 14px;color:#0b1a3a}'
+		. '.wwdh-cat-faq details{border:1px solid #e5e7eb;border-radius:8px;margin:0 0 10px;background:#fff}'
+		. '.wwdh-cat-faq summary{cursor:pointer;padding:13px 42px 13px 16px;font-weight:600;color:#0b1a3a;list-style:none;position:relative}'
+		. '.wwdh-cat-faq summary::-webkit-details-marker{display:none}'
+		. '.wwdh-cat-faq summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#fc6543}'
+		. '.wwdh-cat-faq details[open] summary:after{content:"\2212"}'
+		. '.wwdh-cat-faq .wwdh-faq-a{padding:0 16px 14px;color:#444;line-height:1.6}.wwdh-cat-faq .wwdh-faq-a a{color:#fc6543}'
+		. '.wwdh-cat-hubs-bar{margin:16px 0 0;font-size:14px;color:#374151;line-height:1.7}.wwdh-cat-hubs-bar a{color:#fc6543;font-weight:600;text-decoration:none}.wwdh-cat-hubs-bar a:hover{text-decoration:underline}'
 		. '</style>' . "\n";
 }, 99 );
 
