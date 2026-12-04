@@ -195,3 +195,35 @@ add_filter( 'the_content', function ( $content ) {
 	}
 	return $content;
 }, 99 );
+
+/*
+ * Admin-only lead report: counts and per-lead date, page and country.
+ * No names, emails, phone numbers or messages are returned.
+ */
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'wwdh/v1', '/leads', array(
+		'methods'             => 'GET',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_options' );
+		},
+		'callback'            => function () {
+			$posts = get_posts( array(
+				'post_type'   => 'wwdh_lead',
+				'post_status' => 'any',
+				'numberposts' => 200,
+				'orderby'     => 'date',
+				'order'       => 'DESC',
+			) );
+			$rows = array();
+			foreach ( $posts as $p ) {
+				$rows[] = array(
+					'date'    => $p->post_date,
+					'page'    => (string) get_post_meta( $p->ID, 'lead_source', true ),
+					'country' => (string) get_post_meta( $p->ID, 'lead_country', true ),
+					'utm'     => (string) get_post_meta( $p->ID, 'lead_utm', true ),
+				);
+			}
+			return array( 'total' => count( $rows ), 'leads' => $rows );
+		},
+	) );
+} );
