@@ -138,7 +138,8 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 }, 12 );
 
 add_action( 'wp_head', function () {
-	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+	$is_whatsapp = is_singular() && '/whatsapp-mobile-number-database-free-download/' === trailingslashit( strtolower( (string) wp_parse_url( get_permalink(), PHP_URL_PATH ) ) );
+	if ( ! ( function_exists( 'is_product' ) && is_product() ) && ! $is_whatsapp ) {
 		return;
 	}
 	echo '<style>.wwdh-faq{max-width:900px;margin:32px auto 24px;padding:0 15px}'
@@ -151,3 +152,62 @@ add_action( 'wp_head', function () {
 		. '.wwdh-faq-a{padding:0 16px 14px;color:#444;line-height:1.6}'
 		. '.wwdh-faq-a a{color:#fc6543}</style>' . "\n";
 }, 99 );
+
+/*
+ * Priority #20 page: /whatsapp-mobile-number-database-free-download/
+ * (a WP page/post rather than a WooCommerce product). Adds a 5-question FAQ,
+ * FAQPage JSON-LD schema, lawful-use notice and links to top mobile lists.
+ */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$path = trailingslashit( strtolower( (string) wp_parse_url( get_permalink(), PHP_URL_PATH ) ) );
+	if ( '/whatsapp-mobile-number-database-free-download/' !== $path ) {
+		return $content;
+	}
+	$sample = esc_url( home_url( '/contact-us/' ) );
+	$qatar  = esc_url( home_url( '/product/qatar-mobile-numbers-database/' ) );
+	$saudi  = esc_url( home_url( '/product/saudi-arabia-companies-database/' ) );
+	$afgh   = esc_url( home_url( '/product/afghanistan-companies-database/' ) );
+
+	$items = array(
+		array(
+			'Can I download a free sample of the WhatsApp mobile number database?',
+			'Yes. Use our <a href="' . $sample . '">free sample request form</a> and tell us which country you need, and our team will email you sample records before you buy the full list.',
+		),
+		array(
+			'Which countries are available for mobile number databases?',
+			'We supply country-wise mobile and business phone databases across the Middle East, Asia, Europe, Africa and the Americas—including popular lists for <a href="' . $saudi . '">Saudi Arabia</a>, <a href="' . $qatar . '">Qatar</a> and <a href="' . $afgh . '">Afghanistan</a>.',
+		),
+		array(
+			'What format is the WhatsApp mobile number list delivered in?',
+			'Files are delivered in spreadsheet format (Excel / CSV) so you can filter by country or region and import them into your CRM or compliant messaging tool.',
+		),
+		array(
+			'How fast do I receive the full database after ordering?',
+			'Ready-made country databases are delivered instantly by email after one-time card payment; custom country or industry requests are quoted within one business day.',
+		),
+		array(
+			'What legal and compliance rules apply to WhatsApp and SMS marketing?',
+			'You are responsible for following WhatsApp&rsquo;s Business Messaging Policy and local telecom/privacy laws in every target country—including prior consent and opt-out rules under GDPR/PECR (EU and UK), TCPA (US) and local Do-Not-Call registries. Do not send unsolicited bulk messages to EU or UK consumers.',
+		),
+	);
+
+	$html = '<section class="wwdh-faq" aria-labelledby="wwdh-wa-faq-title"><h2 id="wwdh-wa-faq-title">Frequently asked questions</h2>';
+	foreach ( $items as $i => $qa ) {
+		$html .= '<details' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $qa[0] ) . '</summary><div class="wwdh-faq-a">' . wp_kses_post( $qa[1] ) . '</div></details>';
+	}
+	$html .= '</section>';
+
+	$schema = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+	foreach ( $items as $qa ) {
+		$schema['mainEntity'][] = array(
+			'@type'          => 'Question',
+			'name'           => $qa[0],
+			'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $qa[1] ) ),
+		);
+	}
+	$html .= '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+	return $content . $html;
+}, 30 );

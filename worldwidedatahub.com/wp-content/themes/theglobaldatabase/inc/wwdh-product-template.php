@@ -135,6 +135,45 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	echo '<a class="wwdh-facts-btn sample_request" href="' . $sample . '">Request a Free Sample</a>';
 	echo '<span class="wwdh-facts-note">' . esc_html( $compliance ) . '</span>';
 	echo '</div></section>';
+
+	/*
+	 * Compact, real-data 3-question FAQ + FAQPage schema for the ~970
+	 * non-priority products (Month 2 Weeks 1-2, SEO plan section 5).
+	 * Priority 19 products already render their full 5-6 question FAQ via
+	 * wwdh-faq.php, so we skip them here to avoid duplicate FAQs.
+	 */
+	if ( ! ( function_exists( 'wwdh_faq_applies' ) && wwdh_faq_applies( $product ) ) ) {
+		$q1_a = 'The ' . esc_html( $short ) . ' is a ' . esc_html( strtolower( $type ) ) . ' including fields such as ' . esc_html( $fields ) . ' where available.';
+		if ( '' !== $records ) {
+			$q1_a .= ' The listed record volume is ' . esc_html( $records ) . '.';
+		}
+		$q2_a = ( $price > 0 )
+			? 'The ' . esc_html( $short ) . ' costs ' . esc_html( $symbol . number_format( $price, 2 ) . ' ' . $currency ) . ' as a one-time purchase with no subscription. You can also <a href="' . $sample . '">request a free sample</a> before buying.'
+			: 'You can order the ' . esc_html( $short ) . ' as a one-time purchase or <a href="' . $sample . '">request a free sample</a> first to review the format.';
+		$q3_a = 'After your card payment is confirmed, a download link is emailed to you immediately. ' . esc_html( $compliance );
+
+		$mini_faq = array(
+			array( 'What fields are included in the ' . $short . '?', $q1_a ),
+			array( 'How much does the ' . $short . ' cost and is a free sample available?', $q2_a ),
+			array( 'How is the ' . $short . ' delivered?', $q3_a ),
+		);
+
+		echo '<section class="wwdh-faq" aria-labelledby="wwdh-tpl-faq-title"><h2 id="wwdh-tpl-faq-title">' . esc_html( $short ) . ' &mdash; Quick FAQ</h2>';
+		foreach ( $mini_faq as $i => $qa ) {
+			echo '<details' . ( 0 === $i ? ' open' : '' ) . '><summary>' . esc_html( $qa[0] ) . '</summary><div class="wwdh-faq-a">' . wp_kses_post( $qa[1] ) . '</div></details>';
+		}
+		echo '</section>';
+
+		$schema = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+		foreach ( $mini_faq as $qa ) {
+			$schema['mainEntity'][] = array(
+				'@type'          => 'Question',
+				'name'           => $qa[0],
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $qa[1] ) ),
+			);
+		}
+		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+	}
 }, 11 );
 
 add_action( 'wp_head', function () {

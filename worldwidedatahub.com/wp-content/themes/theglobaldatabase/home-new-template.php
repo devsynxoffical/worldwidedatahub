@@ -134,7 +134,7 @@ get_header();
         </div>
       </div>
       <div class="col-md-6 home-banner-slider">
-        <img src="https://worldwidedatahub.com/wp-content/uploads/2025/04/revisedfile.png" alt="main Banner" width="140%">
+        <img src="https://worldwidedatahub.com/wp-content/uploads/2025/04/revisedfile.png" alt="WorldWide DataHub country-wise B2B email lists, company databases and mobile number lists" width="140%">
 		
     </div>
   </div>
@@ -196,7 +196,7 @@ get_header();
           <div class="col-md-12">
             <div class="mb-30 text-center">
               <h1> B2B Email Lists and Business Databases by Country </h1>
-				<h4> Now pay online by card and get immediate download link </h4>	
+              <p class="wwdh-home-intro" style="max-width:780px;margin:10px auto 6px;color:#374151;font-size:15.5px;line-height:1.65;">Browse ready-to-download B2B email lists, company databases, consumer email lists and mobile number databases organised by country and industry. Every database is a one-time purchase with instant email download after card payment&mdash;and you can request a free sample before you buy.</p>
               <div class="clearfix"></div>
             </div>
           </div>
