@@ -18,12 +18,14 @@ while ( have_posts() ) :
 	// Section HTML is hand-built. Render it directly: no wpautop, and no page
 	// builder (SiteOrigin) override for older pages switched to this template.
 	$wwdh_content = do_shortcode( shortcode_unautop( get_the_content() ) );
-	// Direct-answer block and key facts go right after the hero section.
+	// Direct-answer block and key facts go right after the hero section, followed by live country store products.
 	$wwdh_answer = function_exists( 'wwdh_landing_answer_block' ) ? wwdh_landing_answer_block( get_post() ) : '';
-	if ( $wwdh_answer ) {
+	$wwdh_prods  = function_exists( 'wwdh_landing_country_products' ) ? wwdh_landing_country_products( get_post() ) : '';
+	$wwdh_inject = $wwdh_answer . $wwdh_prods;
+	if ( $wwdh_inject ) {
 		$wwdh_hero_end = strpos( $wwdh_content, '</section>' );
 		if ( false !== $wwdh_hero_end ) {
-			$wwdh_content = substr_replace( $wwdh_content, '</section>' . $wwdh_answer, $wwdh_hero_end, 10 );
+			$wwdh_content = substr_replace( $wwdh_content, '</section>' . $wwdh_inject, $wwdh_hero_end, 10 );
 		}
 	}
 	?>
@@ -52,6 +54,9 @@ while ( have_posts() ) :
 	}
 	if ( function_exists( 'wwdh_landing_service_schema' ) ) {
 		echo wwdh_landing_service_schema( get_post() ); // phpcs:ignore
+	}
+	if ( function_exists( 'wwdh_landing_breadcrumb_schema' ) ) {
+		echo wwdh_landing_breadcrumb_schema( get_post() ); // phpcs:ignore
 	}
 endwhile;
 

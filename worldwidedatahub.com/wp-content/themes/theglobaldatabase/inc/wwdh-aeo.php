@@ -115,6 +115,135 @@ function wwdh_landing_service_schema( $post ) {
 	return '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 }
 
+/*
+ * Dynamic "Ready-Made [Country] Databases in Our Store" block on country hubs
+ * (SEO plan section 7 & Weeks 7-8: every hub links to every live product for
+ * its country, skipping 301-redirected duplicates). Cached 12 hours.
+ */
+function wwdh_hub_country_prefixes( $slug ) {
+	$map = array(
+		'usa-email-list'          => array( 'United States', 'USA' ),
+		'uk-email-list'           => array( 'United Kingdom', 'UK' ),
+		'canada-email-list'       => array( 'Canada' ),
+		'australia-email-list'    => array( 'Australia' ),
+		'uae-email-list'          => array( 'United Arab', 'UAE', 'Dubai' ),
+		'dubai-companies-list'    => array( 'Dubai', 'United Arab', 'UAE' ),
+		'saudi-arabia-email-list' => array( 'Saudi Arabia' ),
+		'singapore-email-list'    => array( 'Singapore' ),
+		'thailand-email-list'     => array( 'Thailand' ),
+		'germany-email-list'      => array( 'Germany' ),
+		'france-email-list'       => array( 'France' ),
+		'spain-email-list'        => array( 'Spain' ),
+		'brazil-email-list'       => array( 'Brazil' ),
+		'netherlands-email-list'  => array( 'Netherlands' ),
+	);
+	return isset( $map[ $slug ] ) ? $map[ $slug ] : array();
+}
+
+function wwdh_landing_country_products( $post ) {
+	if ( ! $post || empty( $post->post_name ) ) {
+		return '';
+	}
+	$prefixes = wwdh_hub_country_prefixes( $post->post_name );
+	if ( empty( $prefixes ) ) {
+		return '';
+	}
+	global $wpdb;
+	$ver = defined( 'WWDH_CACHE_VER' ) ? WWDH_CACHE_VER : '1';
+	$key = 'wwdh_hub_prods_' . md5( $post->post_name . $ver );
+	$ids = get_transient( $key );
+	if ( ! is_array( $ids ) ) {
+		$where  = array();
+		$params = array();
+		foreach ( $prefixes as $pref ) {
+			$where[]  = 'post_title LIKE %s';
+			$params[] = $wpdb->esc_like( $pref ) . ' %';
+		}
+		$sql = $wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' AND (" . implode( ' OR ', $where ) . ') ORDER BY menu_order ASC, post_title ASC LIMIT 24', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$params
+		);
+		$ids = array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		set_transient( $key, $ids, 12 * HOUR_IN_SECONDS );
+	}
+	$skip  = function_exists( 'wwdh_redirect_map' ) ? array_keys( wwdh_redirect_map() ) : array();
+	$cards = array();
+	$sym   = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '$';
+	foreach ( $ids as $id ) {
+		$url  = get_permalink( $id );
+		$path = trailingslashit( strtolower( (string) wp_parse_url( $url, PHP_URL_PATH ) ) );
+		if ( in_array( $path, $skip, true ) ) {
+			continue;
+		}
+		$p       = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
+		$price   = ( $p && (float) $p->get_price() > 0 ) ? $sym . number_format( (float) $p->get_price(), 2 ) : '';
+		$records = function_exists( 'get_field' ) ? trim( wp_strip_all_tags( (string) get_field( 'product_record', $id ) ) ) : '';
+		$cards[] = array(
+			'url'     => $url,
+			'title'   => wp_strip_all_tags( get_the_title( $id ) ),
+			'price'   => $price,
+			'records' => $records,
+		);
+	}
+	if ( empty( $cards ) ) {
+		return '';
+	}
+	$pages   = wwdh_list_pages();
+	$country = isset( $pages[ $post->post_name ][3] ) && '' !== $pages[ $post->post_name ][3] ? $pages[ $post->post_name ][3] : $prefixes[0];
+
+	$o  = '<section class="lp-section lp-section-alt wwdh-hub-prods"><div class="lp-container">';
+	$o .= '<div class="lp-head"><span class="lp-eyebrow">Ready-made store databases</span><h2>All ' . esc_html( $country ) . ' Databases Available for Instant Download</h2>';
+	$o .= '<p>Open any database below to view its included fields, request a free sample, or buy with one-time card checkout.</p></div>';
+	$o .= '<div class="lp-cards">';
+	foreach ( $cards as $c ) {
+		$o .= '<div class="lp-card">';
+		$o .= '<h3><a href="' . esc_url( $c['url'] ) . '" style="color:inherit;text-decoration:none">' . esc_html( $c['title'] ) . '</a></h3>';
+		if ( '' !== $c['records'] ) {
+			$o .= '<p><strong>Records:</strong> ' . esc_html( $c['records'] ) . '</p>';
+		}
+		if ( '' !== $c['price'] ) {
+			$o .= '<p><strong>One-time price:</strong> ' . esc_html( $c['price'] ) . '</p>';
+		}
+		$o .= '<p style="margin-top:12px"><a class="lp-btn lp-btn-outline" style="padding:9px 16px;font-size:.9rem" href="' . esc_url( $c['url'] ) . '">View Database &rarr;</a></p>';
+		$o .= '</div>';
+	}
+	$o .= '</div></div></section>';
+	return $o;
+}
+
+/* BreadcrumbList JSON-LD schema for data landing pages. */
+function wwdh_landing_breadcrumb_schema( $post ) {
+	$pages = wwdh_list_pages();
+	if ( ! $post || ! isset( $pages[ $post->post_name ] ) ) {
+		return '';
+	}
+	$schema = array(
+		'@context'        => 'https://schema.org',
+		'@type'           => 'BreadcrumbList',
+		'itemListElement' => array(
+			array(
+				'@type'    => 'ListItem',
+				'position' => 1,
+				'name'     => 'Home',
+				'item'     => home_url( '/' ),
+			),
+			array(
+				'@type'    => 'ListItem',
+				'position' => 2,
+				'name'     => 'Business Email Data',
+				'item'     => home_url( '/product-category/global-business-data/' ),
+			),
+			array(
+				'@type'    => 'ListItem',
+				'position' => 3,
+				'name'     => wp_strip_all_tags( get_the_title( $post ) ),
+				'item'     => get_permalink( $post ),
+			),
+		),
+	);
+	return '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+}
+
 /* Blog posts: FAQPage schema from the "Frequently asked questions" section. */
 add_action( 'wp_head', function () {
 	if ( ! is_singular( 'post' ) ) {

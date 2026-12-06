@@ -189,3 +189,58 @@ add_action( 'init', function () {
 		update_option( 'wwdh_m2_blogs_v1', '1', false );
 	}
 }, 25 );
+
+/*
+ * Blog-to-commercial internal linking & related guides box (SEO plan section 7:
+ * Blog -> Hub / Product / Category, plus cross-links between guides).
+ */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$current_slug = get_post_field( 'post_name', get_queried_object_id() );
+	$guides       = array(
+		'what-is-a-b2b-email-database'                       => 'What Is a B2B Email Database and How Does It Work?',
+		'business-email-list-vs-consumer-email-list'         => 'Business Email List vs Consumer Email List: Key Differences',
+		'how-to-verify-business-email-addresses'             => 'How to Verify Business Email Addresses Before a Campaign',
+		'what-information-is-included-in-a-company-database' => 'What Information Is Included in a Company Database?',
+	);
+	$links = '';
+	foreach ( $guides as $slug => $label ) {
+		if ( $slug === $current_slug ) {
+			continue;
+		}
+		$links .= '<li><a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+	$box  = '<aside class="wwdh-blog-cta">';
+	$box .= '<h3>Explore Ready-Made Databases &amp; Free Samples</h3>';
+	$box .= '<p>Compare country-wise <a href="' . esc_url( home_url( '/product-category/global-business-data/' ) ) . '">Business Email Databases</a> and <a href="' . esc_url( home_url( '/product-category/global-consumer-data/' ) ) . '">Consumer Email Lists</a>, or start with a popular country hub: '
+		. '<a href="' . esc_url( home_url( '/usa-email-list/' ) ) . '">USA</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/uk-email-list/' ) ) . '">UK</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/germany-email-list/' ) ) . '">Germany</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/uae-email-list/' ) ) . '">UAE</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/saudi-arabia-email-list/' ) ) . '">Saudi Arabia</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/singapore-email-list/' ) ) . '">Singapore</a>.</p>';
+	$box .= '<p><a class="wwdh-blog-cta-btn" href="' . esc_url( home_url( '/contact-us/' ) ) . '">Request a Free Sample &rarr;</a></p>';
+	if ( $links ) {
+		$box .= '<p class="wwdh-blog-rel-title"><strong>Related guides:</strong></p><ul class="wwdh-blog-rel">' . $links . '</ul>';
+	}
+	$box .= '</aside>';
+	return $content . $box;
+}, 20 );
+
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'post' ) ) {
+		return;
+	}
+	echo '<style>'
+		. '.wwdh-blog-cta{margin:32px 0 12px;padding:22px 20px;background:#f8fafc;border:1px solid #e5e7eb;border-left:4px solid #fc6543;border-radius:8px}'
+		. '.wwdh-blog-cta h3{margin:0 0 8px;font-size:19px;color:#0b1a3a}'
+		. '.wwdh-blog-cta p{margin:0 0 12px;color:#374151;line-height:1.6;font-size:14.5px}'
+		. '.wwdh-blog-cta a{color:#fc6543;font-weight:600}'
+		. '.wwdh-blog-cta-btn{display:inline-block;background:#fc6543;color:#fff!important;padding:9px 18px;border-radius:40px;text-decoration:none!important}'
+		. '.wwdh-blog-cta-btn:hover{background:#e55230}'
+		. '.wwdh-blog-rel-title{margin:10px 0 6px!important}'
+		. '.wwdh-blog-rel{margin:0;padding-left:18px}.wwdh-blog-rel li{margin:4px 0}'
+		. '</style>' . "\n";
+}, 99 );
