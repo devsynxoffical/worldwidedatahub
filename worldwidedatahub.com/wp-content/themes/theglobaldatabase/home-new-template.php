@@ -134,7 +134,7 @@ get_header();
         </div>
       </div>
       <div class="col-md-6 home-banner-slider">
-        <img src="https://worldwidedatahub.com/wp-content/uploads/2025/04/revisedfile.png" alt="WorldWide DataHub country-wise B2B email lists, company databases and mobile number lists" width="140%">
+        <img src="https://worldwidedatahub.com/wp-content/uploads/2026/12/home-banner-2026.png" alt="WorldWide DataHub country-wise B2B email lists, company databases and mobile number lists" width="140%">
 		
     </div>
   </div>
