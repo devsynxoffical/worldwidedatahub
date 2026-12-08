@@ -92,6 +92,9 @@ function wwdh_home_hubs_section() {
 		echo '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a>';
 	}
 	echo '</div>';
+	if ( function_exists( 'wwdh_home_top_databases' ) ) {
+		wwdh_home_top_databases();
+	}
 	echo '<div class="wwdh-cats-row">';
 	foreach ( $cats as $path => $label ) {
 		echo '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . ' &rarr;</a>';

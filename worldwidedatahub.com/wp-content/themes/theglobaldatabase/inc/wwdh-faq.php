@@ -40,6 +40,12 @@ function wwdh_faq_product_paths() {
 		'/product/brazil-database/',
 		'/product/brazil-trademark-database/',
 		'/product/argentina-business-email-database/',
+		'/product/saudi-arabia-company-database-2/',
+		'/product/south-korea-business-email-database/',
+		'/product/sweden-business-email-database/',
+		'/product/mexico-email-database/',
+		'/product/malaysia-consumer-email-database/',
+		'/product/sri-lanka-mobile-number-database/',
 	);
 }
 
