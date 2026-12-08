@@ -36,6 +36,10 @@ function wwdh_faq_product_paths() {
 		'/product/canada-companies-database/',
 		'/product/australia-consumer-email-database/',
 		'/product/singapore-company-database/',
+		'/product/belgium-consumer-email-database/',
+		'/product/brazil-database/',
+		'/product/brazil-trademark-database/',
+		'/product/argentina-business-email-database/',
 	);
 }
 

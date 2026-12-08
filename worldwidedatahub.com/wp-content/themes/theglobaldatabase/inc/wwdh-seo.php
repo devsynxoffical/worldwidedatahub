@@ -301,7 +301,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-07-banner-2026' );
+	define( 'WWDH_CACHE_VER', '2026-12-08-month3-complete' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -410,6 +410,23 @@ function wwdh_priority_meta_map() {
 		'/product/singapore-company-database/' => array(
 			'Singapore Business Email List {Y} – Company Database',
 			'Singapore business email list with company names, business emails and phone numbers for B2B marketing. Updated {Y}. Request a free sample list.',
+		),
+		// GSC top-clicking winners promoted in Month 3 (Belgium, Brazil x2, Argentina).
+		'/product/belgium-consumer-email-database/' => array(
+			'Belgium Email List {Y} – Belgium Consumer & Contact Database',
+			'Belgium email list for B2C and marketing campaigns across Brussels, Antwerp and Ghent. Updated {Y}. Instant download—request a free sample before you buy.',
+		),
+		'/product/brazil-database/' => array(
+			'Brazil Email List {Y} – Brazil Business & Company Database',
+			'Brazil business email list and company database with Brazilian company names, emails and phone numbers. Updated {Y}. Request a free sample list.',
+		),
+		'/product/brazil-trademark-database/' => array(
+			'Brazil Business Email List {Y} – Brazil Trademark & Company Database',
+			'Brazil trademark and business contact database with registered Brazilian company names, emails and phones. Updated {Y}. Request a free sample first.',
+		),
+		'/product/argentina-business-email-database/' => array(
+			'Argentina Email List {Y} – Argentina Business Email Database',
+			'Argentina business email list with Argentine company names, business email addresses and phone numbers for B2B outreach. Updated {Y}. Request a free sample.',
 		),
 	);
 }

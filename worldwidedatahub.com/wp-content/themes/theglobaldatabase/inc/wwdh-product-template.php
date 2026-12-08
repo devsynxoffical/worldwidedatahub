@@ -66,6 +66,10 @@ function wwdh_priority_product_context( $product ) {
 		'/product/canada-companies-database/' => 'Supports B2B sales and partnership outreach across Toronto, Vancouver, Montreal, Calgary and Ottawa. Review Canada&rsquo;s Anti-Spam Legislation (CASL) B2B exemptions before emailing.',
 		'/product/australia-consumer-email-database/' => 'Used for B2C campaigns across Sydney, Melbourne, Brisbane, Perth and Adelaide. Ensure consent and unsubscribe compliance under the Australian Spam Act 2003.',
 		'/product/singapore-company-database/' => 'Ideal for APAC B2B outreach targeting enterprises, regional headquarters, fintech and trading firms in Singapore. Observe Singapore PDPA and Do Not Call (DNC) rules for phone and SMS campaigns.',
+		'/product/belgium-consumer-email-database/' => 'Organised for B2C campaigns and regional promotions across Brussels, Antwerp, Ghent, Charleroi and Liege. Because Belgium is in the EU, ensure consumer outreach follows EU GDPR and Belgian electronic-marketing consent rules.',
+		'/product/brazil-database/' => 'Built for B2B and commercial outreach across Sao Paulo, Rio de Janeiro, Belo Horizonte, Curitiba and Brasilia. Pair with our <a href="' . esc_url( home_url( '/brazil-email-list/' ) ) . '">Brazil Email List hub</a> and observe Brazil&rsquo;s LGPD data protection rules.',
+		'/product/brazil-trademark-database/' => 'Targeted at IP law firms, brand-protection agencies, exporters and B2B service providers reaching trademark-holding businesses across Brazil. See our <a href="' . esc_url( home_url( '/brazil-email-list/' ) ) . '">Brazil Email List hub</a> for custom segments.',
+		'/product/argentina-business-email-database/' => 'Designed for LATAM B2B sales, software vendors, exporters and agencies targeting companies in Buenos Aires, Cordoba, Rosario and Mendoza under Argentina&rsquo;s Personal Data Protection Law.',
 	);
 	return isset( $map[ $path ] ) ? $map[ $path ] : '';
 }

@@ -204,6 +204,10 @@ add_filter( 'the_content', function ( $content ) {
 		'business-email-list-vs-consumer-email-list'         => 'Business Email List vs Consumer Email List: Key Differences',
 		'how-to-verify-business-email-addresses'             => 'How to Verify Business Email Addresses Before a Campaign',
 		'what-information-is-included-in-a-company-database' => 'What Information Is Included in a Company Database?',
+		'how-to-evaluate-b2b-contact-database-quality'       => 'How to Evaluate the Quality of a B2B Contact Database',
+		'free-vs-paid-business-email-lists'                  => 'Free vs Paid Business Email Lists: What You Actually Get',
+		'buying-mobile-number-list-sms-marketing-rules'      => 'Buying a Mobile Number List for SMS Marketing: Rules by Country',
+		'gdpr-pecr-can-spam-b2b-email-marketing'             => 'GDPR, PECR and CAN-SPAM: Responsible B2B Email Marketing',
 	);
 	$links = '';
 	foreach ( $guides as $slug => $label ) {

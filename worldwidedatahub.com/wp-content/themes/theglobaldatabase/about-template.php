@@ -4,31 +4,27 @@
  */
 get_header(); ?>
 
-
-
-
 <section class="tax-section">
   <div class="container-fluid">
     <div class="row">
       <div class="col-md-6 d-flex align-items-center tax-shadow">
         <div class="about-right relative tax-left">
-          <h1 class="h2-title">About us</h1>
-          <h2>World wide Business and consumer email database</h2>
-          <p>At World wide Database, we ensure that we provide new data from a wide variety of sources that includes government agencies. Our database uses web crawling technology which helps in extracting the information which helps to add or update the profile and help in providing better customer experience in real-time. We help in providing email id and mobile number database which help in generating business leads. We are a trustworthy b2b provider who claims to give 100 % accurate data which gives perfection and we will never disappoint with our services. We validate data’s every 30 minutes so that our client’s deliverability rate is also improved and they build trust on us which helps in building a long time trust on us.</p>
-          <p>Email database helps you target decision-makers like owners, directors and CEO of other companies which help in extracting database and help you to connect with business owners directly for the business purposes.</p>
-          <p>We do provide the sample data of all the countries, if you would to test our sample data.</p>
-          <a href="javascript:void(0)" class="orange-btn sample_request">sample request</a>
+          <h1 class="h2-title">About WorldWide DataHub</h1>
+          <h2>Country-Wise B2B Email Lists, Company &amp; Mobile Databases</h2>
+          <p>WorldWide DataHub supplies ready-to-download business email lists, company contact databases, consumer email lists, mobile number databases and domain Whois datasets organised by country and industry. Our catalogue helps sales teams, exporters, agencies and researchers reach target markets without recurring SaaS subscriptions.</p>
+          <p>Every database is delivered in spreadsheet format (Excel / CSV compatible) with structured fields where available—such as Business Name, Contact Name, Business Email ID, Phone Number, Address, State or Region and Website—so your team can filter by location or sector and import straight into any CRM.</p>
+          <p>Because transparency matters before you buy, we offer a <strong>free sample</strong> for every country and niche database so you can inspect the columns and formatting first. All data is intended strictly for lawful, compliant outreach under applicable rules such as GDPR, PECR and CAN-SPAM—read our <a href="<?php echo esc_url( home_url( '/b2b-data-compliance/' ) ); ?>">B2B data compliance guide</a>.</p>
+          <a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" class="orange-btn sample_request">Request a Free Sample</a>
         </div>
       </div>
       <div class="col-md-6 pr-0 pl-0">
         <div class="tax-img-right relative">
-          <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/tax-img.jpg" alt="">
+          <img src="<?php echo esc_url( get_template_directory_uri() . '/img/tax-img.jpg' ); ?>" alt="WorldWide DataHub B2B contact database team">
         </div>
       </div>
     </div>
   </div>
 </section>
-
 
 <section class="all-section services-work">
     <div class="container">
@@ -38,52 +34,47 @@ get_header(); ?>
             <div class="col-md-3 col-sm-6 wow slideInLeft">
               <div class="box">
                 <div class="icon">
-                  <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/about/cyber-security.png" alt="" />
+                  <img src="<?php echo esc_url( get_template_directory_uri() . '/img/about/cyber-security.png' ); ?>" alt="Structured country-wise databases" />
                 </div>
                 <div class="content">
-                  <h3>Active updated Data</h3>
-                    <p>The database we provide are updated, active and tested by our expert team, so that you should get the great response from our database.</p>
+                  <h3>Structured Country Data</h3>
+                  <p>Databases are organised by country, region and industry with clear spreadsheet columns ready for Excel, Google Sheets and CRM imports.</p>
                 </div>
               </div>
             </div>
-            <!--- col-md-4 -->
             <div class="col-md-3 col-sm-6">
               <div class="box">
                 <div class="icon">
-                  <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/about/cyber-security-illustrated-icons-03.png" alt="" />
+                  <img src="<?php echo esc_url( get_template_directory_uri() . '/img/about/cyber-security-illustrated-icons-03.png' ); ?>" alt="Instant email download after checkout" />
                 </div>
                 <div class="content">
                     <h3>Instant Download</h3>
-                      <p>You can download the data instently, just after making the payment. You will get the email with the link to download the database. </p>
+                    <p>Download your database immediately after one-time card checkout. Your download link is emailed straight away with no recurring subscription.</p>
                 </div>
               </div>
             </div>
-            <!--- col-md-4 -->
             <div class="col-md-3 col-sm-6 wow slideInLeft">
               <div class="box targeted-box">
                 <div class="icon">
-                  <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/about/cyber-security-illustrated-icons-05.png" alt="" />
+                  <img src="<?php echo esc_url( get_template_directory_uri() . '/img/about/cyber-security-illustrated-icons-05.png' ); ?>" alt="Targeted country and industry lists" />
                 </div>
                 <div class="content">
-                    <h3>Targeted Data</h3>
-                      <p>All the data are collected & filter by our expert team, so that you should get the targeted data as per your need. </p>
+                    <h3>Targeted by Market</h3>
+                    <p>Choose ready-made country lists across Europe, North America, the Middle East and APAC, or request a custom slice by industry or role.</p>
                 </div>
               </div>
             </div>
-            <!--- col-md-4 -->
-            <div class="col-md-3 col-sm-6 wow wow slideInRight">
+            <div class="col-md-3 col-sm-6 wow slideInRight">
               <div class="box">
                 <div class="icon">
-                  <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/about/cyber-security-illustrated-icons-06.png" alt="" />
+                  <img src="<?php echo esc_url( get_template_directory_uri() . '/img/about/cyber-security-illustrated-icons-06.png' ); ?>" alt="Free sample before buying" />
                 </div>
                 <div class="content">
-                    <h3>Tested Quality Data</h3>
-                      <p>All the data we provide are tested by our expert experienced team. Our team regularly test the data and provide you the great quality database. </p>
+                    <h3>Free Sample First</h3>
+                    <p>Inspect real sample records before you pay so you can check the columns, regional fit and formatting with your own tools.</p>
                 </div>
               </div>
             </div>
-            <!--- col-md-4 -->
-
           </div>
         </div>
       </div>
@@ -92,38 +83,36 @@ get_header(); ?>
 
 <section class="footer-above-section">
 <div class="recently-updated-wraper">
-  <div class="container"> 	
+  <div class="container">
     <div class="row align-items-center justify-content-center">
     <div class="col-md-5 col-sm-12">
-        <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/recently-updated.png" alt="" width="100%">
-      </div>          
-      <div class="col-md-6 col-sm-12 offset-md-1">
-        <h2 class="mb-15"> Recently updated </h2>
-        <p class="mb-40"> Databases available are constantly increasing, and we hold information than expected before. In The Global Database, we help to collect data, analyse data and organise data which makes us stand unique in the market. We take live data’s from a wide range of authoritative resources which will be presented clearly and helps in improving your business strategy. The Global databases are trusted mobile database and email id. </p>
-        <a href="javascript:void(0)" class="orange-btn sample_request"> Request A Sample Data </a>
+        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/recently-updated.png' ); ?>" alt="Sample verification and responsible data use" width="100%">
       </div>
-
+      <div class="col-md-6 col-sm-12 offset-md-1">
+        <h2 class="mb-15">Transparent Pricing &amp; Responsible Use</h2>
+        <p class="mb-40">Every ready-made database on WorldWide DataHub shows its listed record volume and one-time price upfront. We encourage every buyer to test a free sample, run standard pre-send verification before launching email campaigns, and follow the privacy and telecom regulations in each target country (including GDPR, UK PECR, US CAN-SPAM and local Do-Not-Call rules).</p>
+        <a href="<?php echo esc_url( home_url( '/b2b-data-compliance/' ) ); ?>" class="orange-btn">Read Compliance Guide</a>
+      </div>
       <div class="clearfix"></div>
     </div>
   </div>
 </div>
+
 <div class="global-database-wraper">
   <div class="container">
-   	
     <div class="row align-items-center justify-content-center">
      <div class="col-md-5 offset-md-1 col-sm-12 d-lg-none d-md-none d-sm-block d-xs-block">
-        <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/global-database.svg" alt="" width="100%">
-      </div>          	
+        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/global-database.svg' ); ?>" alt="Global country databases across six continents" width="100%">
+      </div>
       <div class="col-md-6 col-sm-12">
-        <h2 class="mb-15"> The Global Database </h2>
-        <p class="mb-40"> The Global database give a unified platform which helps in covering all the details that are required to carry the business. The Global database has an expert team who research, extracts and maintains custom databases of location all over the world. Databases can be generated from various different sources which are available in a different format and it becomes prominent to process the resource which makes it usable. </p>
-        <a href="javascript:void(0)" class="orange-btn sample_request"> Request A Sample Data </a>
+        <h2 class="mb-15">Global Reach Across Major Markets</h2>
+        <p class="mb-40">Explore our dedicated country hubs for <a href="<?php echo esc_url( home_url( '/usa-email-list/' ) ); ?>">USA</a>, <a href="<?php echo esc_url( home_url( '/uk-email-list/' ) ); ?>">United Kingdom</a>, <a href="<?php echo esc_url( home_url( '/canada-email-list/' ) ); ?>">Canada</a>, <a href="<?php echo esc_url( home_url( '/australia-email-list/' ) ); ?>">Australia</a>, <a href="<?php echo esc_url( home_url( '/germany-email-list/' ) ); ?>">Germany</a>, <a href="<?php echo esc_url( home_url( '/france-email-list/' ) ); ?>">France</a>, <a href="<?php echo esc_url( home_url( '/uae-email-list/' ) ); ?>">UAE</a>, <a href="<?php echo esc_url( home_url( '/saudi-arabia-email-list/' ) ); ?>">Saudi Arabia</a> and <a href="<?php echo esc_url( home_url( '/singapore-email-list/' ) ); ?>">Singapore</a>, or contact our team directly for custom B2B segments and support.</p>
+        <a href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>" class="orange-btn sample_request">Request a Free Sample</a>
       </div>
       <div class="col-md-5 offset-md-1 col-sm-12 d-sm-none d-none d-md-block d-lg-block">
-        <img src="<?php echo site_url(); ?>/wp-content/themes/theglobaldatabase/img/global-database.svg" alt="" width="100%">
+        <img src="<?php echo esc_url( get_template_directory_uri() . '/img/global-database.svg' ); ?>" alt="Global country databases across six continents" width="100%">
       </div>
       <div class="clearfix"></div>
-      
     </div>
   </div>
 </div>
@@ -132,20 +121,33 @@ get_header(); ?>
   <div class="container">
     <div class="row align-items-center justify-content-center">
       <div class="col-md-6 col-sm-12">
-        <h3 class="mb-10"> Business Database </h3>
-        <p class="mb-25"> The database we provide the useful for all kind of business and profession with great quality. </p>
-        <a href="#" class="orange-btn"> Learn More </a>
+        <h3 class="mb-10">Business Email Databases (B2B)</h3>
+        <p class="mb-25">Country-wise company databases with business names, corporate emails, phone numbers, addresses and websites for B2B outreach.</p>
+        <a href="<?php echo esc_url( home_url( '/product-category/global-business-data/' ) ); ?>" class="orange-btn">Browse Business Databases</a>
       </div>
       <div class="col-md-6 col-sm-12">
-        <h3 class="mb-10"> Consumer Database </h3>
-        <p class="mb-25"> We do provide the database for the shop and store owner to run the campaign to target the consumer of any country &amp; location. </p>
-        <a href="#" class="orange-btn"> Learn More </a>
+        <h3 class="mb-10">Consumer Email Lists (B2C)</h3>
+        <p class="mb-25">Regional and country-wise consumer email lists for compliant B2C campaigns, with free sample requests before purchase.</p>
+        <a href="<?php echo esc_url( home_url( '/product-category/global-consumer-data/' ) ); ?>" class="orange-btn">Browse Consumer Lists</a>
       </div>
     </div>
   </div>
-</div>    
+</div>
 </section>
 
+<?php
+$wwdh_about_schema = array(
+	'@context'   => 'https://schema.org',
+	'@type'      => 'AboutPage',
+	'name'       => 'About WorldWide DataHub',
+	'url'        => get_permalink(),
+	'mainEntity' => array(
+		'@id'  => home_url( '/#organization' ),
+		'@type' => 'Organization',
+		'name' => 'WorldWide DataHub',
+		'url'  => home_url( '/' ),
+	),
+);
+echo '<script type="application/ld+json">' . wp_json_encode( $wwdh_about_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 
-
-<?php get_footer(); 
+get_footer();

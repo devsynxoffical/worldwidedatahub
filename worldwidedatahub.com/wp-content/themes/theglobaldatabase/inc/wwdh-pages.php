@@ -463,6 +463,19 @@ add_action( 'wp_head', function () {
 				$org['contactPoint'] = array( $cp );
 			}
 		}
+		if ( function_exists( 'have_rows' ) && have_rows( 'header_social', 'option' ) ) {
+			$same_as = array();
+			while ( have_rows( 'header_social', 'option' ) ) {
+				the_row();
+				$surl = trim( (string) get_sub_field( 'social_link', 'option' ) );
+				if ( $surl && filter_var( $surl, FILTER_VALIDATE_URL ) && 0 === strpos( $surl, 'http' ) ) {
+					$same_as[] = $surl;
+				}
+			}
+			if ( ! empty( $same_as ) ) {
+				$org['sameAs'] = array_values( array_unique( $same_as ) );
+			}
+		}
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 

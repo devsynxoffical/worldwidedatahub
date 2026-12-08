@@ -272,6 +272,7 @@ require_once get_template_directory() . '/inc/wwdh-product-template.php';
 require_once get_template_directory() . '/inc/wwdh-product-links.php';
 require_once get_template_directory() . '/inc/wwdh-pages.php';
 require_once get_template_directory() . '/inc/wwdh-blog-m2.php';
+require_once get_template_directory() . '/inc/wwdh-blog-m3.php';
 require_once get_template_directory() . '/inc/wwdh-analytics.php';
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page_template( 'template-data-landing.php' ) || is_page( 173 ) ) {
