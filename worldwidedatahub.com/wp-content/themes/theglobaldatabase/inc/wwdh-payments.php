@@ -22,6 +22,26 @@ if ( ! defined( 'WWDH_STRIPE_ONLY' ) ) {
 	define( 'WWDH_STRIPE_ONLY', true );
 }
 
+/*
+ * Payment & order notifications: always copy garimabhotika@gmail.com on
+ * WooCommerce admin order/payment emails (new, failed, cancelled orders)
+ * without duplicating if already configured in wp-admin.
+ */
+foreach ( array( 'new_order', 'failed_order', 'cancelled_order' ) as $wwdh_email_id ) {
+	add_filter( 'woocommerce_email_recipient_' . $wwdh_email_id, function ( $recipient ) {
+		$extra = 'garimabhotika@gmail.com';
+		$list  = array_filter( array_map( 'trim', explode( ',', (string) $recipient ) ) );
+		foreach ( $list as $addr ) {
+			if ( 0 === strcasecmp( $addr, $extra ) ) {
+				return implode( ', ', $list );
+			}
+		}
+		$list[] = $extra;
+		return implode( ', ', $list );
+	}, 20 );
+}
+unset( $wwdh_email_id );
+
 if ( ! WWDH_STRIPE_ONLY ) {
 	return;
 }
