@@ -70,8 +70,13 @@
         <div class="col-md-8">
           <p> <?php the_field('footer_copy_right', 'option'); ?> </p>
         </div>
-        <div class="col-md-4">
-          
+        <div class="col-md-4 text-md-right">
+          <p class="wwdh-policy-links" style="font-size:13px;margin:0">
+            <a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>" style="color:#c7cfe6">About</a> &middot;
+            <a href="<?php echo esc_url( home_url( '/b2b-data-compliance/' ) ); ?>" style="color:#c7cfe6">Compliance</a> &middot;
+            <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="color:#c7cfe6">Privacy</a> &middot;
+            <a href="<?php echo esc_url( home_url( '/refund-policy/' ) ); ?>" style="color:#c7cfe6">Refund Policy</a>
+          </p>
         </div>
         <div class="clearfix"></div>
         </div>

@@ -22,7 +22,7 @@ add_action( 'woocommerce_review_order_before_payment', function () {
 		echo '<li>' . esc_html( $field ) . '</li>';
 	}
 	echo '</ul>';
-	echo '<p class="wwdh-fields-note">After payment you will receive an instant download link by email.</p>';
+	echo '<p class="wwdh-fields-note">After payment you will receive an instant download link by email. See our <a href="' . esc_url( home_url( '/refund-policy/' ) ) . '" style="color:#fc6543">Refund &amp; Delivery Policy</a> and <a href="' . esc_url( home_url( '/privacy-policy/' ) ) . '" style="color:#fc6543">Privacy Policy</a>.</p>';
 	echo '</div>';
 } );
 
