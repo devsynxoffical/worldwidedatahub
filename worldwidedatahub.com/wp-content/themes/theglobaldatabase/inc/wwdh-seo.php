@@ -14,9 +14,18 @@ if ( ! defined( 'WWDH_DATA_YEAR' ) ) {
 	define( 'WWDH_DATA_YEAR', '2026' );
 }
 
-/* Pages that must not be indexed (payment helpers, thank-you pages). */
+/* Pages that must not be indexed (payment helpers, thank-you pages, WooCommerce cart/checkout/account). */
 function wwdh_noindex_page_ids() {
-	return array( 2692, 2693, 2694, 1807, 3149 );
+	$ids = array( 2692, 2693, 2694, 1807, 3149 );
+	if ( function_exists( 'wc_get_page_id' ) ) {
+		foreach ( array( 'cart', 'checkout', 'myaccount' ) as $wc_page ) {
+			$pid = (int) wc_get_page_id( $wc_page );
+			if ( $pid > 0 ) {
+				$ids[] = $pid;
+			}
+		}
+	}
+	return array_values( array_unique( $ids ) );
 }
 
 function wwdh_should_noindex() {
@@ -303,7 +312,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-08-page1-push' );
+	define( 'WWDH_CACHE_VER', '2026-12-09-sitemap-clean' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -317,9 +326,14 @@ add_action( 'init', function () {
 	}
 }, 99 );
 
-/* Keep the 'Uncategorized' product category (term 15) out of the sitemap. */
+/* Keep 'Uncategorized' blog category and product category (term 15) out of XML sitemaps. */
 add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
-	return array_merge( (array) $ids, array( 15 ) );
+	$exclude = array( 15 );
+	$uncat   = get_term_by( 'slug', 'uncategorized', 'category' );
+	if ( $uncat && ! is_wp_error( $uncat ) ) {
+		$exclude[] = (int) $uncat->term_id;
+	}
+	return array_values( array_unique( array_merge( (array) $ids, $exclude ) ) );
 } );
 
 /*

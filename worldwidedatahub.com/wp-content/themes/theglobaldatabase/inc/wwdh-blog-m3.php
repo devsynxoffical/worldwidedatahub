@@ -155,3 +155,31 @@ add_action( 'init', function () {
 		update_option( 'wwdh_m3_blogs_v1', '1', false );
 	}
 }, 26 );
+
+/* Assign all 8 Month 2-3 SEO guides to the 'blog' category (out of Uncategorized). */
+add_action( 'init', function () {
+	if ( '1' === get_option( 'wwdh_blogs_cat_v1' ) ) {
+		return;
+	}
+	$blog_cat = get_category_by_slug( 'blog' );
+	if ( ! $blog_cat || is_wp_error( $blog_cat ) ) {
+		return;
+	}
+	$slugs = array(
+		'what-is-a-b2b-email-database',
+		'business-email-list-vs-consumer-email-list',
+		'how-to-verify-business-email-addresses',
+		'what-information-is-included-in-a-company-database',
+		'how-to-evaluate-b2b-contact-database-quality',
+		'free-vs-paid-business-email-lists',
+		'buying-mobile-number-list-sms-marketing-rules',
+		'gdpr-pecr-can-spam-b2b-email-marketing',
+	);
+	foreach ( $slugs as $slug ) {
+		$p = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $p && ! is_wp_error( $p ) ) {
+			wp_set_post_categories( $p->ID, array( (int) $blog_cat->term_id ), false );
+		}
+	}
+	update_option( 'wwdh_blogs_cat_v1', '1', false );
+}, 30 );
