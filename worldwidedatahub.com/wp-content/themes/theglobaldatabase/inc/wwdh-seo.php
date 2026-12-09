@@ -189,6 +189,8 @@ function wwdh_redirect_map() {
 		'/product/iran-company-database/'              => '/product/iran-companies-database/',
 		'/product/kuwait-company-database/'            => '/product/kuwait-companies-database/',
 		'/saudi-arabia-companies-email-list/'          => '/saudi-arabia-email-list/',
+		// 9 Dec: older UK page (0 GSC impressions in 30 days) consolidated into the UK hub.
+		'/uk-email-list-database/'                     => '/uk-email-list/',
 		// Junk pages that were set to draft.
 		'/hello-world/' => '/blog/',
 		'/brizy-1926/'  => '/',
@@ -312,7 +314,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-09-month3-w1w2-trust' );
+	define( 'WWDH_CACHE_VER', '2026-12-09-uk-hub-consolidate' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
