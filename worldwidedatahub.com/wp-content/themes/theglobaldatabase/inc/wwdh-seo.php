@@ -314,7 +314,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-09-uk-hub-consolidate' );
+	define( 'WWDH_CACHE_VER', '2026-12-09-month3-head-terms' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -445,6 +445,11 @@ function wwdh_priority_meta_map() {
 		'/product/argentina-business-email-database/' => array(
 			'Argentina Email List {Y} – Argentina Business Email Database',
 			'Argentina business email list with Argentine company names, business email addresses and phone numbers for B2B outreach. Updated {Y}. Request a free sample.',
+		),
+		// Tier 4 head term (Month 3): buy business email list.
+		'/buy-email-list/' => array(
+			'Buy Business Email List {Y} – B2B Email Lists by Country',
+			'Buy a business email list by country, industry or job title: B2B email lists with company names, emails and phone numbers. One-time price, instant download, free sample first.',
 		),
 		// Page-1 push (8 Dec): high-impression pages on GSC page 1-6.
 		'/product/saudi-arabia-company-database-2/' => array(

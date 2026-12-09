@@ -40,9 +40,33 @@ function wwdh_page1_targets() {
 	);
 }
 
+/* Tier 4 head terms (Month 3): each maps to one target page (full URLs). */
+function wwdh_head_term_targets() {
+	$mobile = home_url( '/whatsapp-mobile-number-database-free-download/' );
+	foreach ( array( 'mobile-number-databases', 'mobile-number-database', 'mobile-numbers-database', 'mobile-database', 'mobile-number-lists' ) as $slug ) {
+		$term = get_term_by( 'slug', $slug, 'product_cat' );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$link = get_term_link( $term );
+			if ( ! is_wp_error( $link ) ) {
+				$mobile = $link;
+				break;
+			}
+		}
+	}
+	return array(
+		home_url( '/product-category/global-business-data/' ) => 'Business email database',
+		home_url( '/buy-email-list/' )                         => 'Buy business email list',
+		home_url( '/product-category/global-consumer-data/' ) => 'Consumer email database',
+		$mobile                                                => 'Mobile number database',
+	);
+}
+
 /* Sitewide footer row, printed in footer.php under "Popular email lists". */
 function wwdh_footer_top_databases() {
 	$o = '<div class="wwdh-hubs wwdh-top-db"><div class="container"><p class="footer-title">Top databases</p><ul>';
+	foreach ( wwdh_head_term_targets() as $url => $label ) {
+		$o .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+	}
 	foreach ( wwdh_page1_targets() as $path => $label ) {
 		$o .= '<li><a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a></li>';
 	}
