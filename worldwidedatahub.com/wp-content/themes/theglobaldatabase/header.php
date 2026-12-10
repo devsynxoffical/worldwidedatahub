@@ -88,6 +88,9 @@
     w.gtag('js', new Date());
     w.gtag('config', id);
   }
+  // DEVSYNX reporting property for worldwidedatahub.com (GA4 568969173).
+  w.gtag('js', new Date());
+  w.gtag('config', 'G-ZYY703TH6H');
 })(window,document);
 </script>
 	  
