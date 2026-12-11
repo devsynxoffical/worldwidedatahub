@@ -20,7 +20,7 @@ function wwdh_page1_targets() {
 	return array(
 		'/whatsapp-mobile-number-database-free-download/'   => 'WhatsApp number list',
 		'/product/qatar-mobile-numbers-database/'           => 'Qatar mobile number list',
-		'/product/saudi-arabia-company-database-2/'         => 'Saudi Arabia mobile number list',
+		'/product/saudi-arabia-companies-database/'         => 'Saudi Arabia companies database',
 		'/product/sri-lanka-mobile-number-database/'       => 'Sri Lanka mobile number list',
 		'/product/iraq-companies-database/'                 => 'Iraq companies database',
 		'/product/pakistan-companies-database/'             => 'Pakistan companies database',

@@ -466,8 +466,8 @@ add_action( 'wp_head', function () {
 				$org['contactPoint'] = array( $cp );
 			}
 		}
+		$same_as = wwdh_brand_profile_urls();
 		if ( function_exists( 'have_rows' ) && have_rows( 'header_social', 'option' ) ) {
-			$same_as = array();
 			while ( have_rows( 'header_social', 'option' ) ) {
 				the_row();
 				$surl = trim( (string) get_sub_field( 'social_link', 'option' ) );
@@ -475,9 +475,9 @@ add_action( 'wp_head', function () {
 					$same_as[] = $surl;
 				}
 			}
-			if ( ! empty( $same_as ) ) {
-				$org['sameAs'] = array_values( array_unique( $same_as ) );
-			}
+		}
+		if ( ! empty( $same_as ) ) {
+			$org['sameAs'] = array_values( array_unique( $same_as ) );
 		}
 	}
 	echo '<script type="application/ld+json">' . wp_json_encode( $org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
@@ -498,3 +498,35 @@ add_action( 'wp_head', function () {
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $site, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }, 30 );
+
+/*
+ * Brand profile URLs (off-page plan): Settings > General > "Brand profile URLs".
+ * One URL per line (LinkedIn, Crunchbase, directories). Added to Organization
+ * sameAs so Google ties the profiles to this site. No code change needed later.
+ */
+function wwdh_brand_profile_urls() {
+	$raw  = (string) get_option( 'wwdh_brand_profiles', '' );
+	$urls = array();
+	foreach ( preg_split( '/\s+/', $raw ) as $u ) {
+		$u = esc_url_raw( trim( $u ) );
+		if ( $u && 0 === strpos( $u, 'https://' ) && false === strpos( $u, 'worldwidedatahub.com' ) ) {
+			$urls[] = $u;
+		}
+	}
+	return array_values( array_unique( $urls ) );
+}
+add_action( 'admin_init', function () {
+	register_setting( 'general', 'wwdh_brand_profiles', array(
+		'type'              => 'string',
+		'sanitize_callback' => function ( $v ) {
+			$lines = preg_split( '/\s+/', (string) $v );
+			$lines = array_filter( array_map( 'esc_url_raw', array_map( 'trim', $lines ) ) );
+			return implode( "\n", array_unique( $lines ) );
+		},
+		'default'           => '',
+	) );
+	add_settings_field( 'wwdh_brand_profiles', 'Brand profile URLs (schema sameAs)', function () {
+		echo '<textarea name="wwdh_brand_profiles" rows="6" class="large-text code" placeholder="https://www.linkedin.com/company/...">' . esc_textarea( (string) get_option( 'wwdh_brand_profiles', '' ) ) . '</textarea>';
+		echo '<p class="description">One https:// URL per line: LinkedIn, Crunchbase, Trustpilot, directory listings. Added to the site\'s Organization structured data.</p>';
+	}, 'general' );
+} );

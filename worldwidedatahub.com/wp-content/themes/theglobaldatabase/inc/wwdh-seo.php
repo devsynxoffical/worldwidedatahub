@@ -314,7 +314,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-10-ga4-zyy' );
+	define( 'WWDH_CACHE_VER', '2026-12-11-audit-fixes' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -358,23 +358,23 @@ function wwdh_priority_meta_map() {
 		),
 		'/product/iraq-companies-database/' => array(
 			'Iraq Companies Database {Y} – Emails & Phones | Free Sample',
-			'Iraq companies database with company names, business emails and mobile numbers across Baghdad, Basra and Erbil. Updated {Y}. Instant download, one-time price, free sample first.',
+			'Iraq companies database: company names, business emails and mobile numbers in Baghdad, Basra and Erbil. Updated {Y}. Instant download, free sample first.',
 		),
 		'/product/afghanistan-companies-database/' => array(
 			'Afghanistan Phone Number List {Y} – Companies Database',
-			'Afghanistan phone number list and companies database: business phones, mobile numbers, emails and company names in Kabul, Herat and Kandahar. Updated {Y}. Free sample, instant download.',
+			'Afghanistan phone number list: business phones, mobile numbers, emails and company names in Kabul, Herat and Kandahar. Updated {Y}. Free sample available.',
 		),
 		'/product/qatar-mobile-numbers-database/' => array(
 			'Qatar Mobile Number List {Y} – Free Sample & Instant Download',
-			'Get the Qatar mobile number list: business mobile numbers, company names and emails across Doha, Al Wakrah and Al Khor for SMS and calling. Updated {Y}. Free sample, one-time price.',
+			'Qatar mobile number list: business mobile numbers, company names and emails in Doha, Al Wakrah and Al Khor for SMS and calling. Updated {Y}. Free sample.',
 		),
 		'/product/saudi-arabia-companies-database/' => array(
 			'Saudi Arabia Companies Database {Y} – Business Email List',
-			'Saudi Arabia companies database with company names, business email addresses and phone numbers for B2B marketing in Riyadh, Jeddah and Dammam. Updated {Y}. Free sample first.',
+			'Saudi Arabia companies database: company names, business emails and phone numbers for B2B marketing in Riyadh, Jeddah and Dammam. Updated {Y}. Free sample.',
 		),
 		'/whatsapp-mobile-number-database-free-download/' => array(
 			'WhatsApp Number List {Y} – Free Mobile Number Database Download',
-			'Free WhatsApp number list sample: download WhatsApp mobile numbers by country, then order the full database for your campaigns. Updated {Y}. Instant download, one-time price.',
+			'Free WhatsApp number list sample: download WhatsApp mobile numbers by country, then order the full database for your campaigns. Updated {Y}. One-time price.',
 		),
 		'/product/germany-company-database/' => array(
 			'Germany Business Email List {Y} – Company Database',
@@ -393,12 +393,12 @@ function wwdh_priority_meta_map() {
 			'Yemen company database with business names, phone numbers, mobile numbers and emails. Updated {Y}. Request a free sample of the Yemen business list.',
 		),
 		'/product/pakistan-companies-database/' => array(
-			'Pakistan Companies Database {Y} – Mobile & Email List | Free Sample',
-			'Pakistan companies database with company names, mobile numbers and business emails across Karachi, Lahore and Islamabad. Updated {Y}. Instant download, free sample before you buy.',
+			'Pakistan Companies Database {Y} – Mobile & Email List',
+			'Pakistan companies database: company names, mobile numbers and business emails in Karachi, Lahore and Islamabad. Updated {Y}. Instant download, free sample.',
 		),
 		'/product/forex-trading-database/' => array(
-			'Forex Traders Email List {Y} – Forex Trading Database | Free Sample',
-			'Forex traders email list for brokers, trading academies and fintech platforms: trader contacts with emails and phone numbers. Updated {Y}. Instant download, free sample first.',
+			'Forex Traders Email List {Y} – Forex Trading Database',
+			'Forex traders email list for brokers, trading academies and fintech platforms: trader emails and phone numbers. Updated {Y}. Instant download, free sample.',
 		),
 		'/product/mortgage-brokers-database/' => array(
 			'Mortgage Brokers Email Database {Y} – Broker Contact List',
@@ -439,7 +439,7 @@ function wwdh_priority_meta_map() {
 			'Brazil business email list and company database with Brazilian company names, emails and phone numbers. Updated {Y}. Request a free sample list.',
 		),
 		'/product/brazil-trademark-database/' => array(
-			'Brazil Business Email List {Y} – Brazil Trademark & Company Database',
+			'Brazil Business Email List {Y} – Trademark & Company Data',
 			'Brazil trademark and business contact database with registered Brazilian company names, emails and phones. Updated {Y}. Request a free sample first.',
 		),
 		'/product/argentina-business-email-database/' => array(
@@ -449,32 +449,28 @@ function wwdh_priority_meta_map() {
 		// Tier 4 head term (Month 3): buy business email list.
 		'/buy-email-list/' => array(
 			'Buy Business Email List {Y} – B2B Email Lists by Country',
-			'Buy a business email list by country, industry or job title: B2B email lists with company names, emails and phone numbers. One-time price, instant download, free sample first.',
+			'Buy a business email list by country, industry or job title: B2B lists with company names, emails and phone numbers. One-time price, free sample first.',
 		),
 		// Page-1 push (8 Dec): high-impression pages on GSC page 1-6.
-		'/product/saudi-arabia-company-database-2/' => array(
-			'Saudi Arabia Mobile Number List {Y} – Company Database',
-			'Saudi Arabia mobile number list and company database: business mobile numbers, company names and emails across Riyadh, Jeddah and Dammam. Updated {Y}. Free sample, instant download.',
-		),
 		'/product/south-korea-business-email-database/' => array(
 			'South Korea Business Email List {Y} – Korean Email Database',
-			'South Korea business email list: Korean company names, business email addresses and phone numbers across Seoul, Busan and Incheon. Updated {Y}. Free sample, instant download.',
+			'South Korea business email list: Korean company names, business emails and phone numbers in Seoul, Busan and Incheon. Updated {Y}. Free sample available.',
 		),
 		'/product/sweden-business-email-database/' => array(
 			'Sweden Business Email List {Y} – Swedish Company Emails',
-			'Sweden business email list with Swedish company names, business emails and phone numbers across Stockholm, Gothenburg and Malmo. Updated {Y}. Free sample, instant download.',
+			'Sweden business email list: Swedish company names, business emails and phone numbers in Stockholm, Gothenburg and Malmo. Updated {Y}. Free sample available.',
 		),
 		'/product/mexico-email-database/' => array(
 			'Mexico Business Email List {Y} – Mexico Email Database',
-			'Mexico business email list and email database: Mexican company names, emails and phone numbers across Mexico City, Monterrey and Guadalajara. Updated {Y}. Free sample first.',
+			'Mexico business email list: Mexican company names, emails and phone numbers in Mexico City, Monterrey and Guadalajara. Updated {Y}. Free sample first.',
 		),
 		'/product/sri-lanka-mobile-number-database/' => array(
 			'Sri Lanka Mobile Number List {Y} – Free Sample & Download',
-			'Sri Lanka mobile number list with mobile numbers for SMS and calling campaigns across Colombo, Kandy and Galle. Updated {Y}. Instant download, one-time price, free sample first.',
+			'Sri Lanka mobile number list for SMS and calling campaigns across Colombo, Kandy and Galle. Updated {Y}. Instant download, one-time price, free sample first.',
 		),
 		'/product/malaysia-consumer-email-database/' => array(
 			'Malaysia Email List {Y} – Malaysia Consumer Email Database',
-			'Malaysia email list for B2C campaigns across Kuala Lumpur, Penang and Johor Bahru. Consumer email database, updated {Y}. Instant download and a free sample before you buy.',
+			'Malaysia email list for B2C campaigns in Kuala Lumpur, Penang and Johor Bahru. Consumer email database, updated {Y}. Instant download, free sample first.',
 		),
 	);
 }
