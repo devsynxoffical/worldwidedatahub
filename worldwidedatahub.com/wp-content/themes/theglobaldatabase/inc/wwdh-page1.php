@@ -40,6 +40,38 @@ function wwdh_page1_targets() {
 	);
 }
 
+/*
+ * Only targets that are live right now: published, not in the redirect map.
+ * A product unpublished in wp-admin drops out of the sitewide links on its
+ * own instead of leaving 590+ links to a 404 or a WordPress slug guess.
+ * Cached 6h per deploy.
+ */
+function wwdh_live_page1_targets() {
+	$key  = 'wwdh_live_p1_' . md5( WWDH_CACHE_VER . wp_json_encode( wwdh_page1_targets() ) );
+	$live = get_transient( $key );
+	if ( is_array( $live ) ) {
+		return $live;
+	}
+	$redir = function_exists( 'wwdh_redirect_map' ) ? wwdh_redirect_map() : array();
+	$live  = array();
+	foreach ( wwdh_page1_targets() as $path => $label ) {
+		if ( isset( $redir[ $path ] ) ) {
+			continue;
+		}
+		$trim = trim( $path, '/' );
+		if ( 0 === strpos( $trim, 'product/' ) ) {
+			$post = get_page_by_path( substr( $trim, 8 ), OBJECT, 'product' );
+		} else {
+			$post = get_page_by_path( $trim, OBJECT, array( 'page', 'post' ) );
+		}
+		if ( $post && 'publish' === $post->post_status ) {
+			$live[ $path ] = $label;
+		}
+	}
+	set_transient( $key, $live, 6 * HOUR_IN_SECONDS );
+	return $live;
+}
+
 /* Tier 4 head terms (Month 3): each maps to one target page (full URLs). */
 function wwdh_head_term_targets() {
 	$mobile = home_url( '/whatsapp-mobile-number-database-free-download/' );
@@ -67,7 +99,7 @@ function wwdh_footer_top_databases() {
 	foreach ( wwdh_head_term_targets() as $url => $label ) {
 		$o .= '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
 	}
-	foreach ( wwdh_page1_targets() as $path => $label ) {
+	foreach ( wwdh_live_page1_targets() as $path => $label ) {
 		$o .= '<li><a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a></li>';
 	}
 	return $o . '</ul></div></div>';
@@ -77,7 +109,7 @@ function wwdh_footer_top_databases() {
 function wwdh_home_top_databases() {
 	echo '<h3 class="text-center wwdh-top-db-title">Most Popular Databases</h3>';
 	echo '<div class="wwdh-hubs-grid">';
-	foreach ( wwdh_page1_targets() as $path => $label ) {
+	foreach ( wwdh_live_page1_targets() as $path => $label ) {
 		echo '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( ucfirst( $label ) ) . '</a>';
 	}
 	echo '</div>';

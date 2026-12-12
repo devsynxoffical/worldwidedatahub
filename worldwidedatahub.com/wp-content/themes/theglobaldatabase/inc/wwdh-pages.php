@@ -29,7 +29,7 @@ function wwdh_home_meta() {
 
 function wwdh_home_faq_items() {
 	$fields = function_exists( 'wwdh_data_fields' ) ? implode( ', ', wwdh_data_fields() ) : 'business name, email and phone number';
-	$sample = esc_url( site_url( 'contact-us' ) );
+	$sample = esc_url( site_url( 'contact-us/' ) );
 	return array(
 		array(
 			'What is a B2B email list?',
@@ -253,7 +253,7 @@ function wwdh_category_faq_items( $term ) {
 		return array();
 	}
 	$fields = function_exists( 'wwdh_data_fields' ) ? implode( ', ', wwdh_data_fields() ) : 'Business Name, Email ID, Phone No., Address';
-	$sample = esc_url( site_url( 'contact-us' ) );
+	$sample = esc_url( site_url( 'contact-us/' ) );
 	$slug   = $term->slug;
 	if ( in_array( $slug, array( 'mobile-number-database', 'mobile-numbers-database', 'mobile-database', 'mobile-number-lists' ), true ) ) {
 		$slug = 'mobile-number-databases';

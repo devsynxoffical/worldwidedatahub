@@ -67,7 +67,7 @@ function wwdh_faq_short_name( $product ) {
 function wwdh_faq_items( $product ) {
 	$short  = wwdh_faq_short_name( $product );
 	$fields = function_exists( 'wwdh_data_fields' ) ? wwdh_data_fields() : array( 'Business Name', 'Email ID', 'Phone No.' );
-	$sample = esc_url( site_url( 'contact-us' ) );
+	$sample = esc_url( site_url( 'contact-us/' ) );
 
 	$items   = array();
 	$items[] = array(

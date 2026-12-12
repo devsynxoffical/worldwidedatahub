@@ -93,7 +93,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	$price    = (float) $product->get_price();
 	$currency = function_exists( 'get_woocommerce_currency' ) ? get_woocommerce_currency() : 'USD';
 	$symbol   = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '$';
-	$sample   = esc_url( site_url( 'contact-us' ) );
+	$sample   = esc_url( site_url( 'contact-us/' ) );
 
 	$facts = array();
 	$facts['Database'] = $short;

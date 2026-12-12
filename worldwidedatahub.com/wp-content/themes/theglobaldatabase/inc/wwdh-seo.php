@@ -41,7 +41,15 @@ function wwdh_should_noindex() {
 	if ( wwdh_is_filtered_shop_url() ) {
 		return true;
 	}
+	if ( is_singular( 'product' ) && in_array( get_post_field( 'post_name', get_queried_object_id() ), wwdh_internal_product_slugs(), true ) ) {
+		return true;
+	}
 	return false;
+}
+
+/* Internal/test products (e.g. the Stripe test item): noindex, out of sitemap and listings. */
+function wwdh_internal_product_slugs() {
+	return array( 'payment-test-internal' );
 }
 
 /* Sorted / filtered / add-to-cart shop URLs: duplicate listings, keep out of the index. */
@@ -238,6 +246,7 @@ function wwdh_redirected_post_ids() {
 			$slugs[] = sanitize_title_for_query( $slug );
 		}
 	}
+	$slugs = array_merge( $slugs, wwdh_internal_product_slugs() );
 	$slugs = array_values( array_unique( array_filter( $slugs ) ) );
 	if ( empty( $slugs ) ) {
 		set_transient( $cache_key, array(), 12 * HOUR_IN_SECONDS );
@@ -314,7 +323,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-11-audit-fixes' );
+	define( 'WWDH_CACHE_VER', '2026-12-12-w1-live-audit' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -573,3 +582,11 @@ add_filter( 'woocommerce_structured_data_product', function ( $markup ) {
 	}
 	return $markup;
 } );
+
+/* Related / upsell products: never show redirected or internal products (they 301 or are hidden). */
+add_filter( 'woocommerce_related_products', function ( $ids ) {
+	return array_values( array_diff( array_map( 'intval', (array) $ids ), wwdh_redirected_post_ids() ) );
+}, 20 );
+add_filter( 'woocommerce_product_get_upsell_ids', function ( $ids ) {
+	return array_values( array_diff( array_map( 'intval', (array) $ids ), wwdh_redirected_post_ids() ) );
+}, 20 );
