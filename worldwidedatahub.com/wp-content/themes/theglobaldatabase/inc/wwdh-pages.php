@@ -164,6 +164,53 @@ function wwdh_category_copy() {
 	);
 }
 
+function wwdh_regional_hub_links( $region ) {
+	$r     = strtolower( (string) $region );
+	$links = array();
+	if ( false !== strpos( $r, 'oceania' ) ) {
+		$links = array(
+			'/australia-email-list/'                   => 'Australia Email List Hub',
+			'/product/new-zealand-companies-database/' => 'New Zealand Companies Database',
+		);
+	} elseif ( false !== strpos( $r, 'north america' ) ) {
+		$links = array(
+			'/usa-email-list/'    => 'USA Business Email List',
+			'/canada-email-list/' => 'Canada Email List',
+			'/mexico-email-list/' => 'Mexico Email List',
+		);
+	} elseif ( false !== strpos( $r, 'europ' ) ) {
+		$links = array(
+			'/uk-email-list/'          => 'UK Business Email List',
+			'/germany-email-list/'     => 'Germany Business Email List',
+			'/france-email-list/'      => 'France Email List',
+			'/netherlands-email-list/' => 'Netherlands Email List',
+			'/spain-email-list/'       => 'Spain Email List',
+		);
+	} elseif ( false !== strpos( $r, 'asia' ) || false !== strpos( $r, 'middle east' ) ) {
+		$links = array(
+			'/singapore-email-list/'    => 'Singapore Email List',
+			'/uae-email-list/'          => 'UAE Email List',
+			'/saudi-arabia-email-list/' => 'Saudi Arabia Email List',
+			'/hong-kong-email-list/'    => 'Hong Kong Email List',
+			'/malaysia-email-list/'     => 'Malaysia Email List',
+			'/thailand-email-list/'     => 'Thailand Email List',
+		);
+	} elseif ( false !== strpos( $r, 'south america' ) ) {
+		$links = array(
+			'/brazil-email-list/'                         => 'Brazil Email List',
+			'/product/argentina-business-email-database/' => 'Argentina Business Email Database',
+		);
+	}
+	if ( empty( $links ) ) {
+		return '';
+	}
+	$parts = array();
+	foreach ( $links as $path => $label ) {
+		$parts[] = '<a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a>';
+	}
+	return '<p><strong>Featured ' . esc_html( $region ) . ' hubs:</strong> ' . implode( ' &middot; ', $parts ) . '.</p>';
+}
+
 function wwdh_regional_copy( $term ) {
 	if ( ! $term || empty( $term->parent ) ) {
 		return null;
@@ -172,12 +219,14 @@ function wwdh_regional_copy( $term ) {
 	if ( ! $parent || is_wp_error( $parent ) ) {
 		return null;
 	}
-	$region = trim( preg_replace( '/\s*(Business|Consumer)\s*Data\s*$/i', '', $term->name ) );
+	$region   = trim( preg_replace( '/\s*(Business|Consumer)\s*Data\s*$/i', '', $term->name ) );
+	$hub_html = wwdh_regional_hub_links( $region );
 	if ( 'global-business-data' === $parent->slug ) {
 		return array(
 			$region . ' Business Email Lists & Company Databases',
 			$region . ' business email lists and company databases by country, with company names, emails and phone numbers. Instant download. Free sample.',
 			'<p>Business email lists and company databases for countries in ' . esc_html( $region ) . '. Open a country to see the record count, fields and price, and request a free sample before you buy. Files are delivered instantly by email after payment.</p>'
+			. $hub_html
 			. '<p>Looking for another region? See all <a href="' . esc_url( get_term_link( $parent ) ) . '">business databases by country</a>.</p>',
 		);
 	}
@@ -186,6 +235,7 @@ function wwdh_regional_copy( $term ) {
 			$region . ' Consumer Email Lists by Country',
 			$region . ' consumer email lists by country for B2C campaigns. Instant download after payment. Request a free sample before you buy.',
 			'<p>Consumer email lists for countries in ' . esc_html( $region ) . '. Open a country to see the record count and price, and request a free sample first. Follow the consumer marketing rules of each country you target.</p>'
+			. $hub_html
 			. '<p>See all <a href="' . esc_url( get_term_link( $parent ) ) . '">consumer email lists by country</a>.</p>',
 		);
 	}

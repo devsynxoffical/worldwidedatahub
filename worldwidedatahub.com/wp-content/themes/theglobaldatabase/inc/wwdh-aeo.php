@@ -193,10 +193,13 @@ function wwdh_landing_country_products( $post ) {
 
 	$o  = '<section class="lp-section lp-section-alt wwdh-hub-prods"><div class="lp-container">';
 	$o .= '<div class="lp-head"><span class="lp-eyebrow">Ready-made store databases</span><h2>All ' . esc_html( $country ) . ' Databases Available for Instant Download</h2>';
-	$o .= '<p>Open any database below to view its included fields, request a free sample, or buy with one-time card checkout.</p></div>';
+	$o .= '<p>Browse ready-made business (B2B), consumer (B2C) and mobile databases for ' . esc_html( $country ) . '. Open any database below to view fields, request a free sample, or buy with one-time card checkout.</p></div>';
 	$o .= '<div class="lp-cards">';
 	foreach ( $cards as $c ) {
+		$lower = strtolower( $c['title'] );
+		$badge = ( false !== strpos( $lower, 'consumer' ) ) ? 'Consumer (B2C)' : ( ( false !== strpos( $lower, 'mobile' ) || false !== strpos( $lower, 'phone' ) ) ? 'Mobile / Phone' : ( ( false !== strpos( $lower, 'whois' ) ) ? 'Whois Domains' : 'Business (B2B)' ) );
 		$o .= '<div class="lp-card">';
+		$o .= '<span class="lp-eyebrow" style="margin-bottom:6px">' . esc_html( $badge ) . '</span>';
 		$o .= '<h3><a href="' . esc_url( $c['url'] ) . '" style="color:inherit;text-decoration:none">' . esc_html( $c['title'] ) . '</a></h3>';
 		if ( '' !== $c['records'] ) {
 			$o .= '<p><strong>Records:</strong> ' . esc_html( $c['records'] ) . '</p>';
@@ -207,7 +210,22 @@ function wwdh_landing_country_products( $post ) {
 		$o .= '<p style="margin-top:12px"><a class="lp-btn lp-btn-outline" style="padding:9px 16px;font-size:.9rem" href="' . esc_url( $c['url'] ) . '">View Database &rarr;</a></p>';
 		$o .= '</div>';
 	}
-	$o .= '</div></div></section>';
+	$o .= '</div>';
+	$notes = array(
+		'australia-email-list'    => 'Coverage includes Sydney, Melbourne, Brisbane, Perth, Adelaide and Canberra. Australian commercial email and SMS outreach is governed by the <strong>Australian Spam Act 2003</strong> (consent, accurate sender identity and a functional unsubscribe facility). Compare both <a href="' . esc_url( home_url( '/product-category/global-business-data/oceania-business-data/' ) ) . '">Oceania Business Data</a> and <a href="' . esc_url( home_url( '/product-category/global-consumer-data/oceania-consumer-data/' ) ) . '">Oceania Consumer Data</a>.',
+		'canada-email-list'       => 'Coverage includes Toronto, Vancouver, Montreal, Calgary, Ottawa and Edmonton. Commercial email campaigns in Canada must comply with <strong>CASL (Canada&rsquo;s Anti-Spam Legislation)</strong>, including valid B2B/consent basis, sender identification and prompt opt-out handling.',
+		'singapore-email-list'    => 'Covers Singapore commercial districts, regional headquarters and SMEs. Observe Singapore&rsquo;s <strong>PDPA</strong> and national <strong>Do Not Call (DNC)</strong> registry requirements for phone and SMS campaigns.',
+		'france-email-list'       => 'Covers Paris, Lyon, Marseille, Toulouse, Lille and Bordeaux. B2B outreach in France follows <strong>EU GDPR</strong> and <strong>CNIL</strong> professional-relevance and opt-out rules.',
+		'netherlands-email-list'  => 'Covers Amsterdam, Rotterdam, Utrecht, The Hague and Eindhoven. Observe <strong>EU GDPR</strong> and the Dutch Telecommunications Act for B2B and consumer campaigns.',
+		'germany-email-list'      => 'Covers Berlin, Munich, Hamburg, Frankfurt, Stuttgart and Cologne. Commercial outreach in Germany is governed by <strong>EU GDPR</strong> and the German Unfair Competition Act (<strong>UWG</strong>).',
+		'usa-email-list'          => 'Covers businesses across all 50 US states. Commercial email campaigns must comply with the <strong>US CAN-SPAM Act</strong> (truthful headers, physical postal address and working opt-out).',
+		'uae-email-list'          => 'Covers Dubai, Abu Dhabi, Sharjah and the Northern Emirates. Follow UAE <strong>PDPL</strong> and TDRA telecom guidelines for email, phone and SMS outreach.',
+		'saudi-arabia-email-list' => 'Covers Riyadh, Jeddah, Dammam, Khobar and Mecca. Follow Saudi Arabia&rsquo;s <strong>PDPL</strong> and CST telecom guidelines for B2B and mobile outreach.',
+	);
+	if ( isset( $notes[ $post->post_name ] ) ) {
+		$o .= '<div class="lp-note" style="margin-top:26px"><h3>' . esc_html( $country ) . ' Regional Coverage &amp; Lawful Use</h3><p>' . wp_kses_post( $notes[ $post->post_name ] ) . ' Read our <a href="' . esc_url( home_url( '/b2b-data-compliance/' ) ) . '">B2B Data Compliance Guide</a>.</p></div>';
+	}
+	$o .= '</div></section>';
 	return $o;
 }
 

@@ -221,7 +221,11 @@ add_filter( 'the_content', function ( $content ) {
 	$box .= '<p>Compare country-wise <a href="' . esc_url( home_url( '/product-category/global-business-data/' ) ) . '">Business Email Databases</a> and <a href="' . esc_url( home_url( '/product-category/global-consumer-data/' ) ) . '">Consumer Email Lists</a>, or start with a popular country hub: '
 		. '<a href="' . esc_url( home_url( '/usa-email-list/' ) ) . '">USA</a> &middot; '
 		. '<a href="' . esc_url( home_url( '/uk-email-list/' ) ) . '">UK</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/australia-email-list/' ) ) . '">Australia</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/canada-email-list/' ) ) . '">Canada</a> &middot; '
 		. '<a href="' . esc_url( home_url( '/germany-email-list/' ) ) . '">Germany</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/france-email-list/' ) ) . '">France</a> &middot; '
+		. '<a href="' . esc_url( home_url( '/netherlands-email-list/' ) ) . '">Netherlands</a> &middot; '
 		. '<a href="' . esc_url( home_url( '/uae-email-list/' ) ) . '">UAE</a> &middot; '
 		. '<a href="' . esc_url( home_url( '/saudi-arabia-email-list/' ) ) . '">Saudi Arabia</a> &middot; '
 		. '<a href="' . esc_url( home_url( '/singapore-email-list/' ) ) . '">Singapore</a>.</p>';

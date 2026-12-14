@@ -55,6 +55,16 @@ function wwdh_faq_product_paths() {
 		'/product/canada-consumer-email-database/',
 		'/product/spain-company-database-2-2/',
 		'/product/italy-email-list/',
+		'/product/facebook-database/',
+		'/product/singapore-consumer-email-database-singapore-email-list-database/',
+		'/product/indonesia-companies-database/',
+		'/product/thailand-consumer-email-database/',
+		'/product/norway-companies-database/',
+		'/product/austria-company-database-2/',
+		'/product/loan-takers-database/',
+		'/product/church-and-ministry-database/',
+		'/product/poland-companies-database/',
+		'/product/united-arab-companies-database/',
 	);
 }
 

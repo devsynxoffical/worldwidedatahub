@@ -323,7 +323,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-14-phase2-week2' );
+	define( 'WWDH_CACHE_VER', '2026-12-14-phase2-week3' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -521,6 +521,47 @@ function wwdh_priority_meta_map() {
 		'/product/italy-email-list/' => array(
 			'Italy Business Email List {Y} – Company Database',
 			'Italy business email list and company database with Italian company names, emails and phone numbers. Instant download. Request a free sample.',
+		),
+		// Phase 2 Week 3 (14 Dec): Next 10 new opportunity product pages (20/20 complete).
+		'/product/facebook-database/' => array(
+			'Facebook Users Database {Y} – Contact & Email List',
+			'Facebook users contact database for compliant marketing research and campaigns. One-time purchase, instant download. Request a free sample first.',
+		),
+		'/product/singapore-consumer-email-database-singapore-email-list-database/' => array(
+			'Singapore Consumer Email List {Y} – B2C Database',
+			'Singapore consumer email list for compliant B2C campaigns. One-time purchase with instant email download. Request a free sample before buying.',
+		),
+		'/product/indonesia-companies-database/' => array(
+			'Indonesia Companies Database {Y} – B2B Email List',
+			'Indonesia companies database with Indonesian business names, emails and phone numbers for B2B outreach. Instant download. Request a free sample.',
+		),
+		'/product/thailand-consumer-email-database/' => array(
+			'Thailand Consumer Email List {Y} – B2C Database',
+			'Thailand consumer email list for compliant B2C campaigns across Bangkok, Chiang Mai and Phuket. Instant download. Request a free sample first.',
+		),
+		'/product/norway-companies-database/' => array(
+			'Norway Business Email List {Y} – Company Database',
+			'Norway companies database with Norwegian company names, business emails and phone numbers for B2B outreach. Instant download. Free sample first.',
+		),
+		'/product/austria-company-database-2/' => array(
+			'Austria Business Email List {Y} – Company Database',
+			'Austria companies database with Austrian business names, corporate emails and phone numbers. One-time payment, instant download. Free sample.',
+		),
+		'/product/loan-takers-database/' => array(
+			'Loan Takers Database {Y} – Borrower Contact List',
+			'Loan takers contact database for financial services, refinancing and brokerage outreach. One-time purchase, instant download. Free sample first.',
+		),
+		'/product/church-and-ministry-database/' => array(
+			'Church & Ministry Database {Y} – Contact Email List',
+			'Church and ministry email database with church names, emails, phone numbers and addresses for B2B suppliers. Instant download. Free sample.',
+		),
+		'/product/poland-companies-database/' => array(
+			'Poland Business Email List {Y} – Company Database',
+			'Poland companies database with Polish company names, business emails and phone numbers for B2B outreach. Instant download. Request a free sample.',
+		),
+		'/product/united-arab-companies-database/' => array(
+			'UAE Companies Database {Y} – B2B Email & Phone List',
+			'UAE companies database with Emirates business names, emails and phone numbers across Dubai and Abu Dhabi. Instant download. Free sample first.',
 		),
 	);
 }
