@@ -45,6 +45,16 @@ function wwdh_faq_product_paths() {
 		'/product/mexico-email-database/',
 		'/product/malaysia-consumer-email-database/',
 		'/product/sri-lanka-mobile-number-database/',
+		'/product/switzerland-companies-database/',
+		'/product/new-zealand-companies-database/',
+		'/product/china-companies-database-2/',
+		'/product/malaysia-business-directory/',
+		'/product/hong-kong-companies-database/',
+		'/product/cellphone-users-database/',
+		'/product/ireland-companies-database/',
+		'/product/canada-consumer-email-database/',
+		'/product/spain-company-database-2-2/',
+		'/product/italy-email-list/',
 	);
 }
 

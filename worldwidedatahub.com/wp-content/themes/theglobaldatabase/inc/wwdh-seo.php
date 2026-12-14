@@ -323,7 +323,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-12-w1-live-audit' );
+	define( 'WWDH_CACHE_VER', '2026-12-14-phase2-week2' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -480,6 +480,47 @@ function wwdh_priority_meta_map() {
 		'/product/malaysia-consumer-email-database/' => array(
 			'Malaysia Email List {Y} – Malaysia Consumer Email Database',
 			'Malaysia email list for B2C campaigns in Kuala Lumpur, Penang and Johor Bahru. Consumer email database, updated {Y}. Instant download, free sample first.',
+		),
+		// Phase 2 Week 2 (14 Dec): First 10 new opportunity product pages.
+		'/product/switzerland-companies-database/' => array(
+			'Switzerland Business Email List {Y} – Company Database',
+			'Switzerland companies database with Swiss business emails, phone numbers and addresses. One-time purchase, instant download. Request a free sample.',
+		),
+		'/product/new-zealand-companies-database/' => array(
+			'New Zealand Companies Database {Y} – B2B Email List',
+			'New Zealand companies database with Kiwi business names, emails and phone numbers for B2B outreach. Instant download. Request a free sample first.',
+		),
+		'/product/china-companies-database-2/' => array(
+			'China Business Email List {Y} – Company Database',
+			'China business email list and company database with business names, emails and phone numbers. Instant email download. Request a free sample.',
+		),
+		'/product/malaysia-business-directory/' => array(
+			'Malaysia Business Email List {Y} – Company Directory',
+			'Malaysia business directory and B2B email list with company names, emails and phone numbers. One-time payment, instant download. Free sample.',
+		),
+		'/product/hong-kong-companies-database/' => array(
+			'Hong Kong Business Email List {Y} – Company Database',
+			'Hong Kong business email list with company names, corporate emails and phone numbers for B2B outreach. Instant download. Request a free sample.',
+		),
+		'/product/cellphone-users-database/' => array(
+			'Cellphone Users Database {Y} – Mobile Number List',
+			'Cellphone users database and mobile number list for compliant SMS and telemarketing campaigns. One-time purchase. Request a free sample first.',
+		),
+		'/product/ireland-companies-database/' => array(
+			'Ireland Business Email List {Y} – Company Database',
+			'Ireland companies database with Irish company names, business emails and phone numbers for B2B marketing. Instant download. Request a free sample.',
+		),
+		'/product/canada-consumer-email-database/' => array(
+			'Canada Consumer Email List {Y} – Canadian Database',
+			'Canada consumer email list for compliant B2C campaigns across Canadian provinces. One-time purchase, instant download. Request a free sample first.',
+		),
+		'/product/spain-company-database-2-2/' => array(
+			'Spain Business Email List {Y} – Company Database',
+			'Spain company database and B2B email list with Spanish business names, emails and phone numbers. Instant download. Request a free sample first.',
+		),
+		'/product/italy-email-list/' => array(
+			'Italy Business Email List {Y} – Company Database',
+			'Italy business email list and company database with Italian company names, emails and phone numbers. Instant download. Request a free sample.',
 		),
 	);
 }
