@@ -100,6 +100,19 @@ add_filter( 'the_content', function ( $content ) {
 	}
 	return $content;
 }, 5 );
+/* Page-builder widgets (SiteOrigin) render after priority 5: demote their extra H1s late. */
+add_filter( 'the_content', function ( $content ) {
+	if ( ! is_page() || is_page_template( 'template-data-landing.php' ) || preg_match_all( '/<h1[\s>]/i', $content ) < 2 ) {
+		return $content;
+	}
+	$i = 0;
+	return preg_replace_callback( '#<(/?)h1(\s[^>]*)?>#i', function ( $m ) use ( &$i ) {
+		if ( '' === $m[1] ) {
+			$i++;
+		}
+		return ( $i <= 1 ) ? $m[0] : '<' . $m[1] . 'h2' . ( isset( $m[2] ) ? $m[2] : '' ) . '>';
+	}, $content );
+}, 99 );
 add_action( 'wp_head', function () {
 	echo '<style>.wwdh-page-h1{font-size:30px;line-height:1.25;margin:0 0 18px}</style>' . "\n";
 } );
@@ -122,6 +135,15 @@ add_action( 'wp_enqueue_scripts', function () {
 		$src = isset( $wp_scripts->registered[ $handle ] ) ? (string) $wp_scripts->registered[ $handle ]->src : '';
 		if ( false !== strpos( $src, 'woocommerce-paypal-payments' ) ) {
 			wp_dequeue_script( $handle );
+		}
+	}
+	global $wp_styles;
+	if ( ! empty( $wp_styles ) && ! empty( $wp_styles->queue ) ) {
+		foreach ( $wp_styles->queue as $handle ) {
+			$src = isset( $wp_styles->registered[ $handle ] ) ? (string) $wp_styles->registered[ $handle ]->src : '';
+			if ( false !== strpos( $src, 'woocommerce-paypal-payments' ) ) {
+				wp_dequeue_style( $handle );
+			}
 		}
 	}
 }, 100 );
