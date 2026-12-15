@@ -65,6 +65,13 @@ function wwdh_faq_product_paths() {
 		'/product/church-and-ministry-database/',
 		'/product/poland-companies-database/',
 		'/product/united-arab-companies-database/',
+		// Phase 2 completion (15 Dec).
+		'/product/united-states-companies-database/',
+		'/product/monaco-companies-database/',
+		'/product/hong-kong-consumer-email-database/',
+		'/product/argentina-companies-database/',
+		'/product/hospital-database/',
+		'/product/albania-companies-database/',
 	);
 }
 

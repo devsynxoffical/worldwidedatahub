@@ -102,6 +102,7 @@ function wwdh_footer_top_databases() {
 	foreach ( wwdh_live_page1_targets() as $path => $label ) {
 		$o .= '<li><a href="' . esc_url( home_url( $path ) ) . '">' . esc_html( $label ) . '</a></li>';
 	}
+	$o .= '<li><a href="' . esc_url( home_url( '/all-databases/' ) ) . '">All databases A–Z</a></li>';
 	return $o . '</ul></div></div>';
 }
 

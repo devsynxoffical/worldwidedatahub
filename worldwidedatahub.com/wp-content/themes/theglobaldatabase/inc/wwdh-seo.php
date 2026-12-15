@@ -323,7 +323,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-14-phase2-week3' );
+	define( 'WWDH_CACHE_VER', '2026-12-15-phase2-complete' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -370,16 +370,16 @@ function wwdh_priority_meta_map() {
 			'Iraq companies database: company names, business emails and mobile numbers in Baghdad, Basra and Erbil. Updated {Y}. Instant download, free sample first.',
 		),
 		'/product/afghanistan-companies-database/' => array(
-			'Afghanistan Phone Number List {Y} – Companies Database',
-			'Afghanistan phone number list: business phones, mobile numbers, emails and company names in Kabul, Herat and Kandahar. Updated {Y}. Free sample available.',
+			'Afghanistan Phone Number List {Y} – Free Sample Download',
+			'Afghanistan phone number list: business phones, mobiles, emails and company names in Kabul, Herat and Kandahar. Free sample first, one-time price.',
 		),
 		'/product/qatar-mobile-numbers-database/' => array(
-			'Qatar Mobile Number List {Y} – Free Sample & Instant Download',
-			'Qatar mobile number list: business mobile numbers, company names and emails in Doha, Al Wakrah and Al Khor for SMS and calling. Updated {Y}. Free sample.',
+			'Qatar Mobile Number List {Y} – Business Owners & Companies',
+			'Qatar mobile number list of business owners and companies in Doha, Al Wakrah and Al Khor, with emails. Get a free sample first, then buy once.',
 		),
 		'/product/saudi-arabia-companies-database/' => array(
-			'Saudi Arabia Companies Database {Y} – Business Email List',
-			'Saudi Arabia companies database: company names, business emails and phone numbers for B2B marketing in Riyadh, Jeddah and Dammam. Updated {Y}. Free sample.',
+			'Saudi Arabia Companies Database {Y} – Mobile & Email List',
+			'Saudi Arabia mobile number list and companies database: business mobiles, emails and company names in Riyadh, Jeddah and Dammam. Free sample first.',
 		),
 		'/whatsapp-mobile-number-database-free-download/' => array(
 			'WhatsApp Number List {Y} – Free Mobile Number Database Download',
@@ -474,8 +474,8 @@ function wwdh_priority_meta_map() {
 			'Mexico business email list: Mexican company names, emails and phone numbers in Mexico City, Monterrey and Guadalajara. Updated {Y}. Free sample first.',
 		),
 		'/product/sri-lanka-mobile-number-database/' => array(
-			'Sri Lanka Mobile Number List {Y} – Free Sample & Download',
-			'Sri Lanka mobile number list for SMS and calling campaigns across Colombo, Kandy and Galle. Updated {Y}. Instant download, one-time price, free sample first.',
+			'Sri Lanka Mobile Number List {Y} – Free Sample Download',
+			'Sri Lanka mobile number list for SMS and calling campaigns in Colombo, Kandy and Galle. Download a free sample first, then buy once – no subscription.',
 		),
 		'/product/malaysia-consumer-email-database/' => array(
 			'Malaysia Email List {Y} – Malaysia Consumer Email Database',
@@ -562,6 +562,111 @@ function wwdh_priority_meta_map() {
 		'/product/united-arab-companies-database/' => array(
 			'UAE Companies Database {Y} – B2B Email & Phone List',
 			'UAE companies database with Emirates business names, emails and phone numbers across Dubai and Abu Dhabi. Instant download. Free sample first.',
+		),
+		// Phase 2 completion (15 Dec): hubs, guides and next product pages matched to GSC queries.
+		'/uk-email-list/' => array(
+			'UK Email Database {Y} – UK Business Email & Mailing Lists',
+			'UK email database and business mailing lists: UK company names, business emails and phone numbers by region and industry. One-time price, free sample.',
+		),
+		'/usa-email-list/' => array(
+			'USA Business Email List {Y} – US Company Email Database',
+			'USA business email list and US company database: company names, business emails and phones in all 50 states. One-time price, free sample first.',
+		),
+		'/canada-email-list/' => array(
+			'Canada Email List {Y} – Canadian Business Email Database',
+			'Canada email list and Canadian business email database: company names, emails and phones across all provinces. CASL-aware use, free sample first.',
+		),
+		'/germany-email-list/' => array(
+			'Germany Business Email List {Y} – German Company Database',
+			'Germany business email list: German company names, business emails and phones in Berlin, Munich, Hamburg and Frankfurt. GDPR-aware, free sample.',
+		),
+		'/netherlands-email-list/' => array(
+			'Netherlands Business Email List {Y} – Dutch Company Data',
+			'Netherlands business email list with Dutch company names, emails and phones in Amsterdam, Rotterdam and Utrecht. One-time price, free sample first.',
+		),
+		'/dubai-companies-list/' => array(
+			'Dubai Companies List {Y} – Company Database with Emails',
+			'Dubai companies list: company names, business emails and phone numbers for corporate companies in Dubai. One-time price, free sample before you buy.',
+		),
+		'/hr-email-list/' => array(
+			'HR Email List {Y} – HR Contact Database & HR Directors',
+			'HR email list and HR contact database: HR managers, people directors and recruiters with business emails and phones. Free sample, one-time price.',
+		),
+		'/real-estate-email-list/' => array(
+			'Real Estate Agent Email List {Y} – Realtor Database',
+			'Real estate agent email list: estate agents, brokers and developers with business emails and phones. Filter by country and city. Free sample first.',
+		),
+		'/restaurant-email-list/' => array(
+			'Restaurant Email List {Y} – Restaurant Owners Database',
+			'Restaurant email list and database: restaurant owners and managers, cafes and food service businesses with emails and phones. Free sample first.',
+		),
+		'/cfo-email-list/' => array(
+			'CFO Email List {Y} – Finance Directors Email Database',
+			'CFO email list: chief financial officers and finance directors with business emails and phones, by country and industry. Free sample, one-time price.',
+		),
+		'/cto-email-list/' => array(
+			'CTO Email List {Y} – CTO Mailing List & IT Directors',
+			'CTO email list and mailing list: chief technology officers and IT directors with business emails and phones. Filter by country. Free sample first.',
+		),
+		'/ceo-email-list/' => array(
+			'CEO Email List {Y} – CEO Database & Contact List',
+			'CEO email list and CEO database: chief executives, founders and business owners with business emails and phones. Free sample before you buy.',
+		),
+		'/construction-email-list/' => array(
+			'Construction Email List {Y} – Builders & Contractors',
+			'Construction email list: builders, contractors and building suppliers with business emails and phone numbers. Filter by country. Free sample first.',
+		),
+		'/manufacturing-email-list/' => array(
+			'Manufacturing Email List {Y} – Manufacturers Database',
+			'Manufacturing email list and manufacturers database: industrial companies with business emails and phones by country. Free sample, one-time price.',
+		),
+		'/doctors-email-list/' => array(
+			'Doctors Email List {Y} – Physicians Email Database',
+			'Doctors email list: physicians, clinics and medical practices with business emails and phones. Filter by country and specialty. Free sample first.',
+		),
+		'/it-companies-email-list/' => array(
+			'IT Companies Email List {Y} – Tech Company Database',
+			'IT companies email list: software, IT services and technology firms with business emails and phones by country. Free sample, one-time price.',
+		),
+		'/marketing-directors-email-list/' => array(
+			'Marketing Directors Email List {Y} – CMO Database',
+			'Marketing directors email list: CMOs and heads of marketing with business emails and phones, by country and industry. Free sample first.',
+		),
+		'/what-is-a-b2b-email-list/' => array(
+			'What Is a B2B Email List? B2B Mailing Lists Explained',
+			'What is a B2B email list? Definition, the fields it contains, B2B mailing list types by country, industry and job title, and how to buy one safely.',
+		),
+		'/what-is-a-b2b-email-database/' => array(
+			'B2B Email Database: What It Is and What Data It Holds',
+			'What a B2B email database is, which data fields it holds, how B2B data is sourced and kept current, and how it differs from a simple email list.',
+		),
+		'/how-to-verify-an-email-list/' => array(
+			'Email List Verification: How to Verify an Email List',
+			'How to verify an email list before you send: syntax, domain and MX checks, SMTP validation, catch-all handling and bounce limits, step by step.',
+		),
+		'/product/united-states-companies-database/' => array(
+			'USA Companies Database {Y} – US Business Contact List',
+			'United States companies database: US business names, emails, phone and mobile numbers across all 50 states. Instant download, free sample first.',
+		),
+		'/product/monaco-companies-database/' => array(
+			'Monaco Companies Database {Y} – B2B Directory & Emails',
+			'Monaco companies database and B2B directory: company names, business emails and phone numbers in Monte Carlo and Fontvieille. Free sample first.',
+		),
+		'/product/hong-kong-consumer-email-database/' => array(
+			'Hong Kong Email List {Y} – Mobile Number Database',
+			'Hong Kong email list and mobile number database for compliant campaigns. One-time purchase, instant download. Request a free sample first.',
+		),
+		'/product/argentina-companies-database/' => array(
+			'Argentina Email List {Y} – Consumer Mobile & Email Data',
+			'Argentina email list with consumer mobile numbers and emails for compliant B2C campaigns in Buenos Aires, Cordoba and Rosario. Free sample first.',
+		),
+		'/product/hospital-database/' => array(
+			'Hospital Email Database {Y} – Hospital Contacts List',
+			'Hospital email database with hospital contacts, emails and phone numbers for healthcare suppliers and services. Instant download, free sample first.',
+		),
+		'/product/albania-companies-database/' => array(
+			'Albania Companies Database {Y} – Business Directory',
+			'Albania companies database and business directory: company names, emails and phone numbers in Tirana, Durres and Vlore. Free sample first.',
 		),
 	);
 }

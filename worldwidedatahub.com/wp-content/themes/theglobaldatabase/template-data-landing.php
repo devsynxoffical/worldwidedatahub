@@ -21,7 +21,9 @@ while ( have_posts() ) :
 	// Direct-answer block and key facts go right after the hero section, followed by live country store products.
 	$wwdh_answer = function_exists( 'wwdh_landing_answer_block' ) ? wwdh_landing_answer_block( get_post() ) : '';
 	$wwdh_prods  = function_exists( 'wwdh_landing_country_products' ) ? wwdh_landing_country_products( get_post() ) : '';
-	$wwdh_inject = $wwdh_answer . $wwdh_prods;
+	$wwdh_ind    = function_exists( 'wwdh_landing_industry_products' ) ? wwdh_landing_industry_products( get_post() ) : '';
+	$wwdh_lead   = function_exists( 'wwdh_landing_lead_section' ) ? wwdh_landing_lead_section( get_post(), $wwdh_content ) : '';
+	$wwdh_inject = $wwdh_answer . $wwdh_prods . $wwdh_ind . $wwdh_lead;
 	if ( $wwdh_inject ) {
 		$wwdh_hero_end = strpos( $wwdh_content, '</section>' );
 		if ( false !== $wwdh_hero_end ) {
