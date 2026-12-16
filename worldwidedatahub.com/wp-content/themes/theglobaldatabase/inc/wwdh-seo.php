@@ -323,7 +323,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-15-phase2-complete-b' );
+	define( 'WWDH_CACHE_VER', '2026-12-16-rank-check' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -382,8 +382,8 @@ function wwdh_priority_meta_map() {
 			'Saudi Arabia mobile number list and companies database: business mobiles, emails and company names in Riyadh, Jeddah and Dammam. Free sample first.',
 		),
 		'/whatsapp-mobile-number-database-free-download/' => array(
-			'WhatsApp Number List {Y} – Free Mobile Number Database Download',
-			'Free WhatsApp number list sample: download WhatsApp mobile numbers by country, then order the full database for your campaigns. Updated {Y}. One-time price.',
+			'WhatsApp Mobile Number List {Y} – Free Numbers Download',
+			'WhatsApp numbers list free sample: WhatsApp mobile and phone numbers by country. Download free, then order the full list. Updated {Y}. One-time price.',
 		),
 		'/product/germany-company-database/' => array(
 			'Germany Business Email List {Y} – Company Database',
@@ -466,8 +466,8 @@ function wwdh_priority_meta_map() {
 			'South Korea business email list: Korean company names, business emails and phone numbers in Seoul, Busan and Incheon. Updated {Y}. Free sample available.',
 		),
 		'/product/sweden-business-email-database/' => array(
-			'Sweden Business Email List {Y} – Swedish Company Emails',
-			'Sweden business email list: Swedish company names, business emails and phone numbers in Stockholm, Gothenburg and Malmo. Updated {Y}. Free sample available.',
+			'Sweden Business Emails {Y} – Sweden Companies Email List',
+			'Sweden business emails and companies email list: Swedish firms in Stockholm, Gothenburg and Malmo with phones. Updated {Y}. Free sample available.',
 		),
 		'/product/mexico-email-database/' => array(
 			'Mexico Business Email List {Y} – Mexico Email Database',
