@@ -72,6 +72,16 @@ function wwdh_faq_product_paths() {
 		'/product/argentina-companies-database/',
 		'/product/hospital-database/',
 		'/product/albania-companies-database/',
+		'/product/netherlands-consumer-email-database/',
+		'/product/japan-database/',
+		'/product/italy-business-directory/',
+		'/product/philippines-companies-database/',
+		'/product/kuwait-consumer-email-database/',
+		'/product/malaysia-company-database/',
+		'/product/usa-companies-trademark-database/',
+		'/product/stock-investors-database/',
+		'/product/doctors-database/',
+		'/product/angola-companies-database/',
 	);
 }
 

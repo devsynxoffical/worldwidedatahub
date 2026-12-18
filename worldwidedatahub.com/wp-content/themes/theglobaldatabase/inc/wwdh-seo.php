@@ -323,7 +323,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-16-rank-check' );
+	define( 'WWDH_CACHE_VER', '2026-12-18-p2-w46' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -462,8 +462,8 @@ function wwdh_priority_meta_map() {
 		),
 		// Page-1 push (8 Dec): high-impression pages on GSC page 1-6.
 		'/product/south-korea-business-email-database/' => array(
-			'South Korea Business Email List {Y} – Korean Email Database',
-			'South Korea business email list: Korean company names, business emails and phone numbers in Seoul, Busan and Incheon. Updated {Y}. Free sample available.',
+			'Korean Email Address List {Y} – South Korea Business Emails',
+			'Korean email address list of South Korean companies: business emails and phone numbers in Seoul, Busan and Incheon. Updated {Y}. Free sample available.',
 		),
 		'/product/sweden-business-email-database/' => array(
 			'Sweden Business Emails {Y} – Sweden Companies Email List',
@@ -667,6 +667,74 @@ function wwdh_priority_meta_map() {
 		'/product/albania-companies-database/' => array(
 			'Albania Companies Database {Y} – Business Directory',
 			'Albania companies database and business directory: company names, emails and phone numbers in Tirana, Durres and Vlore. Free sample first.',
+		),
+		'/brazil-email-list/' => array(
+			'Brazil Business Email List {Y} – Brazil Email Database',
+			'Brazil business email list and Brazil email database: company emails and phones in Sao Paulo, Rio and Curitiba. LGPD-aware. Free sample, instant download.',
+		),
+		'/france-email-list/' => array(
+			'France Business Email List {Y} – French Company Emails',
+			'France business email list: French company emails, phone and fax numbers in Paris, Lyon and Marseille. GDPR-ready B2B data. Free sample first.',
+		),
+		'/saudi-arabia-email-list/' => array(
+			'Saudi Arabia Business Email List {Y} – KSA Data Packages',
+			'Saudi Arabia business email list and KSA business data packages for enterprise outreach in Riyadh, Jeddah and Dammam. Excel download, free sample.',
+		),
+		'/product/netherlands-consumer-email-database/' => array(
+			'Netherlands Email List {Y} – Mobile Numbers & Email Data',
+			'Netherlands email list with mobile numbers and emails for Amsterdam, Rotterdam and Utrecht campaigns. GDPR-aware use. Instant download, free sample.',
+		),
+		'/product/japan-database/' => array(
+			'Japan Email List {Y} – Japanese Email Address List',
+			'Japan email list and Japanese email address list with business emails and mobile numbers in Tokyo, Osaka and Nagoya. Free sample, instant download.',
+		),
+		'/product/italy-business-directory/' => array(
+			'Italy Business Email List {Y} – Italian Business Directory',
+			'Italy business email list and Italian business directory: company emails, phones and fax numbers in Milan, Rome and Turin. Free sample first.',
+		),
+		'/product/philippines-companies-database/' => array(
+			'Philippines Email Address List {Y} – Business Emails',
+			'Philippines email address list of businesses with company emails and mobile numbers in Manila, Cebu and Davao. Instant download, free sample first.',
+		),
+		'/product/kuwait-consumer-email-database/' => array(
+			'Kuwait Email List {Y} – Kuwait Email Database & Mobiles',
+			'Kuwait email list and Kuwait email database with emails and mobile numbers for campaigns in Kuwait City, Hawalli and Salmiya. Free sample first.',
+		),
+		'/product/malaysia-company-database/' => array(
+			'Malaysia Email Database for Sale {Y} – Business List',
+			'Malaysia email database for sale: Malaysian business email list with company emails and phones in Kuala Lumpur, Penang and Johor. Free sample.',
+		),
+		'/product/usa-companies-trademark-database/' => array(
+			'US Business Email Database {Y} – USA Company Emails',
+			'US business email database with USA company emails, phones and mobile numbers across all 50 states. CAN-SPAM ready. Instant download, free sample.',
+		),
+		'/product/stock-investors-database/' => array(
+			'Investors Database {Y} – Stock Investors & Stockbrokers',
+			'Investors database with stock investors and stockbrokers emails in Excel for financial services outreach. One-time price, instant download, free sample.',
+		),
+		'/product/doctors-database/' => array(
+			'Buy Doctors Email Database {Y} – Doctor Contacts List',
+			'Buy a doctors email database: doctor and physician emails, clinic phones and specialties for healthcare marketing. Instant download, free sample.',
+		),
+		'/product/angola-companies-database/' => array(
+			'Angola Company Database {Y} – Angola B2B Directory',
+			'Angola company database and B2B directory with company emails and phones in Luanda, Benguela and Huambo. One-time price, free sample first.',
+		),
+		'/business-email-list-vs-consumer-email-list/' => array(
+			'Business vs Consumer Email List: B2B vs B2C Lists',
+			'Business vs consumer email lists explained: what a consumer list contains, B2C mailing list rules, and when to buy a B2B list instead.',
+		),
+		'/how-to-buy-b2b-email-list-safely/' => array(
+			'B2B Email List Purchase: How to Buy Safely ({Y})',
+			'B2B email list purchase checklist: how to buy a B2B email list safely, check samples, fields, sources and compliance before you pay.',
+		),
+		'/how-to-find-company-email-addresses/' => array(
+			'How to Find Business Email Addresses: 7 Methods',
+			'How to find business email addresses and a company\'s email address: 7 practical methods, from websites and patterns to ready-made lists.',
+		),
+		'/how-to-reach-ceos-by-email/' => array(
+			'C-Level Executives Email List: How to Reach CEOs',
+			'How to reach CEOs and C-level executives by email: building a C-level executives email list, writing the message and following the rules.',
 		),
 	);
 }

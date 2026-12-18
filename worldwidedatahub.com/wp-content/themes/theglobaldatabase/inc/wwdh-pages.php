@@ -251,6 +251,9 @@ function wwdh_current_category_copy() {
 		return null;
 	}
 	$copy = wwdh_category_copy();
+	if ( function_exists( 'wwdh_w46_category_copy' ) ) {
+		$copy = array_merge( $copy, wwdh_w46_category_copy() );
+	}
 	if ( isset( $copy[ $term->slug ] ) ) {
 		return $copy[ $term->slug ];
 	}

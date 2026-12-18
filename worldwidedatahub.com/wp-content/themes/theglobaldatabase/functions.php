@@ -278,6 +278,7 @@ require_once get_template_directory() . '/inc/wwdh-analytics.php';
 require_once get_template_directory() . '/inc/wwdh-page1.php';
 require_once get_template_directory() . '/inc/wwdh-phase2.php';
 require_once get_template_directory() . '/inc/wwdh-blog-m4.php';
+require_once get_template_directory() . '/inc/wwdh-phase2-w46.php';
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page_template( 'template-data-landing.php' ) || is_page( 173 ) ) {
 		$dir = get_template_directory();
