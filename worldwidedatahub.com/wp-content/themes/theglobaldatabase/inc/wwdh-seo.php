@@ -216,10 +216,52 @@ add_action( 'template_redirect', function () {
 	$path = trailingslashit( strtolower( $path ) );
 	$map  = wwdh_redirect_map();
 	if ( isset( $map[ $path ] ) ) {
-		wp_safe_redirect( home_url( $map[ $path ] ), 301, 'WWDH' );
+		$dest = wwdh_final_redirect_target( $path );
+		wp_safe_redirect( home_url( $dest ? $dest : $map[ $path ] ), 301, 'WWDH' );
 		exit;
 	}
 }, 1 );
+
+/*
+ * Phase 3 Stage 2A (21 Dec 2026): one-hop redirects.
+ * Follows the WWDH redirect map and the "unpublished product -> hub" rule
+ * (wwdh-phase2.php) to the final destination, so a chain such as
+ * uk-companies-database -> united-kingdom-company-database-2 -> /uk-email-list/
+ * becomes a single 301. The unpublished rule is re-checked on every request,
+ * so republishing a product in wp-admin still ends the chain at the product.
+ * Returns the final path, or '' when the path is not redirected by WWDH.
+ * A loop guard stops at the last path before any repeat.
+ */
+function wwdh_final_redirect_target( $path ) {
+	$map  = wwdh_redirect_map();
+	$fall = function_exists( 'wwdh_unpublished_fallbacks' ) ? wwdh_unpublished_fallbacks() : array();
+	$seen = array();
+	$cur  = trailingslashit( strtolower( $path ) );
+	for ( $i = 0; $i < 6; $i++ ) {
+		$seen[ $cur ] = true;
+		$next         = '';
+		if ( isset( $map[ $cur ] ) ) {
+			$next = $map[ $cur ];
+		} elseif ( 0 === strpos( $cur, '/product/' ) ) {
+			$slug = trim( substr( $cur, 9 ), '/' );
+			if ( '' !== $slug && isset( $fall[ $slug ] ) ) {
+				$post = get_page_by_path( $slug, OBJECT, 'product' );
+				if ( ! $post || 'publish' !== $post->post_status ) {
+					$next = $fall[ $slug ];
+				}
+			}
+		}
+		if ( '' === $next ) {
+			break;
+		}
+		$next = trailingslashit( strtolower( $next ) );
+		if ( isset( $seen[ $next ] ) ) {
+			break; // Never loop: keep the last good hop.
+		}
+		$cur = $next;
+	}
+	return ( trailingslashit( strtolower( $path ) ) === $cur ) ? '' : $cur;
+}
 
 /*
  * Resolve post IDs of all 301-redirected products/pages/posts (cached 12h)
@@ -323,7 +365,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-18-p2-w46' );
+	define( 'WWDH_CACHE_VER', '2026-12-21-p3-2a' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {

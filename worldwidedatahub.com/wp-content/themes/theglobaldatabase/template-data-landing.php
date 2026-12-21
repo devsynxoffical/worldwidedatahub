@@ -30,6 +30,10 @@ while ( have_posts() ) :
 			$wwdh_content = substr_replace( $wwdh_content, '</section>' . $wwdh_inject, $wwdh_hero_end, 10 );
 		}
 	}
+	// Internal links straight to their final 200 URL (inc/wwdh-phase3-links.php).
+	if ( function_exists( 'wwdh_fix_internal_links' ) ) {
+		$wwdh_content = wwdh_fix_internal_links( $wwdh_content, ( false !== strpos( $wwdh_content, 'id="lead-form"' ) ) ? '#lead-form' : '' );
+	}
 	?>
 	<main id="primary" class="site-main lp-page">
 		<?php echo $wwdh_content; // phpcs:ignore WordPress.Security.EscapeOutput -- post content filtered by the_content. ?>
