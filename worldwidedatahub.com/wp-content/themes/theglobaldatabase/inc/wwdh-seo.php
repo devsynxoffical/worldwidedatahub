@@ -365,7 +365,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-21-p3-2a' );
+	define( 'WWDH_CACHE_VER', '2026-12-22-p3-s3' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -412,20 +412,20 @@ function wwdh_priority_meta_map() {
 			'Iraq companies database: company names, business emails and mobile numbers in Baghdad, Basra and Erbil. Updated {Y}. Instant download, free sample first.',
 		),
 		'/product/afghanistan-companies-database/' => array(
-			'Afghanistan Phone Number List {Y} – Free Sample Download',
-			'Afghanistan phone number list: business phones, mobiles, emails and company names in Kabul, Herat and Kandahar. Free sample first, one-time price.',
+			'Afghanistan Phone Number List {Y} – Free Sample, Excel/PDF',
+			'Afghanistan phone and mobile number list: 20,061 business records with emails in Kabul, Herat and Kandahar, in Excel or PDF. Free sample on request.',
 		),
 		'/product/qatar-mobile-numbers-database/' => array(
-			'Qatar Mobile Number List {Y} – Business Owners & Companies',
-			'Qatar mobile number list of business owners and companies in Doha, Al Wakrah and Al Khor, with emails. Get a free sample first, then buy once.',
+			'Qatar Mobile Number List {Y} – 11,430 Records, Free Sample',
+			'Qatar mobile number list: 11,430 business owner and company records in Doha, Al Wakrah and Al Khor, with emails. Free sample on request, then pay once.',
 		),
 		'/product/saudi-arabia-companies-database/' => array(
-			'Saudi Arabia Companies Database {Y} – Mobile & Email List',
-			'Saudi Arabia mobile number list and companies database: business mobiles, emails and company names in Riyadh, Jeddah and Dammam. Free sample first.',
+			'Saudi Arabia Mobile Number List {Y} – 14,355 Records',
+			'Saudi Arabia mobile number list: 14,355 company records with business mobiles and emails in Riyadh, Jeddah and Dammam. Free sample on request, pay once.',
 		),
 		'/whatsapp-mobile-number-database-free-download/' => array(
-			'WhatsApp Mobile Number List {Y} – Free Numbers Download',
-			'WhatsApp numbers list free sample: WhatsApp mobile and phone numbers by country. Download free, then order the full list. Updated {Y}. One-time price.',
+			'WhatsApp Numbers List {Y} – Free Sample by Country',
+			'Need a WhatsApp numbers list? Get a free sample for your country, then order the full WhatsApp mobile number list in Excel or CSV. One-time price.',
 		),
 		'/product/germany-company-database/' => array(
 			'Germany Business Email List {Y} – Company Database',
@@ -516,8 +516,8 @@ function wwdh_priority_meta_map() {
 			'Mexico business email list: Mexican company names, emails and phone numbers in Mexico City, Monterrey and Guadalajara. Updated {Y}. Free sample first.',
 		),
 		'/product/sri-lanka-mobile-number-database/' => array(
-			'Sri Lanka Mobile Number List {Y} – Free Sample Download',
-			'Sri Lanka mobile number list for SMS and calling campaigns in Colombo, Kandy and Galle. Download a free sample first, then buy once – no subscription.',
+			'Sri Lanka Mobile Number List {Y} – Free Sample for SMS',
+			'Sri Lanka mobile number list for SMS and calling campaigns in Colombo, Kandy and Galle. Request a free sample first, then buy once – no subscription.',
 		),
 		'/product/malaysia-consumer-email-database/' => array(
 			'Malaysia Email List {Y} – Malaysia Consumer Email Database',
