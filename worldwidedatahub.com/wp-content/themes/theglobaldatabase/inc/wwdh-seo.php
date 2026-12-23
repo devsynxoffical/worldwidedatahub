@@ -365,7 +365,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-22-p3-s3' );
+	define( 'WWDH_CACHE_VER', '2026-12-23-p3-s4' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -432,8 +432,8 @@ function wwdh_priority_meta_map() {
 			'Germany business email list with company names, emails and phone numbers for B2B marketing. Updated {Y}. Request a free sample of the German database.',
 		),
 		'/product/netherlands-companies-database/' => array(
-			'Netherlands Business Email List {Y} – Company Database',
-			'Netherlands business email list with Dutch company names, emails and phone numbers for B2B campaigns. Updated {Y}. Request a free sample before you buy.',
+			'Netherlands Business Email List {Y} – 330,000 Records',
+			'Netherlands business email list: 330,000 Dutch company records with emails and phone numbers for B2B campaigns. Free sample on request, then pay once.',
 		),
 		'/product/france-companies-database/' => array(
 			'France Business Email List {Y} – Company Database',
@@ -469,8 +469,8 @@ function wwdh_priority_meta_map() {
 			'UK business email list with British company names, business emails and phone numbers for B2B marketing. Updated {Y}. Request a free sample before you buy.',
 		),
 		'/product/canada-companies-database/' => array(
-			'Canada Business Email List {Y} – Company Database',
-			'Canada business email list with Canadian company names, emails and phone numbers for B2B outreach. Updated {Y}. Request a free sample before you buy.',
+			'Canada Companies Database {Y} – 107,137 Company Records',
+			'Canada companies database: 107,137 Canadian company records with business emails and phone numbers for B2B outreach. Free sample on request, pay once.',
 		),
 		'/product/australia-consumer-email-database/' => array(
 			'Australia Email Database {Y} – Consumer Email List',
@@ -552,6 +552,11 @@ function wwdh_priority_meta_map() {
 			'Ireland Business Email List {Y} – Company Database',
 			'Ireland companies database with Irish company names, business emails and phone numbers for B2B marketing. Instant download. Request a free sample.',
 		),
+		// Phase 3 Stage 4: UK consumer page kept for B2C intent, separate from the /uk-email-list/ business hub.
+		'/product/united-kingdom-consumer-database-2/' => array(
+			'UK Consumer Email List {Y} – 5,625,914 B2C Records',
+			'UK consumer email database for B2C campaigns: 5,625,914 records with emails and mobile numbers. Follow UK GDPR and PECR consent rules. Free sample on request.',
+		),
 		'/product/canada-consumer-email-database/' => array(
 			'Canada Consumer Email List {Y} – Canadian Database',
 			'Canada consumer email list for compliant B2C campaigns across Canadian provinces. One-time purchase, instant download. Request a free sample first.',
@@ -623,8 +628,8 @@ function wwdh_priority_meta_map() {
 			'Germany business email list: German company names, business emails and phones in Berlin, Munich, Hamburg and Frankfurt. GDPR-aware, free sample.',
 		),
 		'/netherlands-email-list/' => array(
-			'Netherlands Business Email List {Y} – Dutch Company Data',
-			'Netherlands business email list with Dutch company names, emails and phones in Amsterdam, Rotterdam and Utrecht. One-time price, free sample first.',
+			'Netherlands Email List {Y} – All Dutch Email & Phone Lists',
+			'Netherlands email list hub: compare Dutch business email, company and mobile number databases for Amsterdam, Rotterdam and Utrecht. Free sample first.',
 		),
 		'/dubai-companies-list/' => array(
 			'Dubai Companies List {Y} – Company Database with Emails',
@@ -723,8 +728,8 @@ function wwdh_priority_meta_map() {
 			'Saudi Arabia business email list and KSA business data packages for enterprise outreach in Riyadh, Jeddah and Dammam. Excel download, free sample.',
 		),
 		'/product/netherlands-consumer-email-database/' => array(
-			'Netherlands Email List {Y} – Mobile Numbers & Email Data',
-			'Netherlands email list with mobile numbers and emails for Amsterdam, Rotterdam and Utrecht campaigns. GDPR-aware use. Instant download, free sample.',
+			'Netherlands Mobile Number List {Y} – Mobile & Email Data',
+			'Netherlands mobile number list with emails for SMS, calling and email campaigns in Amsterdam, Rotterdam and Utrecht. GDPR-aware use, free sample on request.',
 		),
 		'/product/japan-database/' => array(
 			'Japan Email List {Y} – Japanese Email Address List',
