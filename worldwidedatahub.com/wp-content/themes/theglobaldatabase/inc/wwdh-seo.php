@@ -365,7 +365,7 @@ add_filter( 'the_content', function ( $content ) {
  * stale cached pages. Bump WWDH_CACHE_VER when a deploy changes page output.
  */
 if ( ! defined( 'WWDH_CACHE_VER' ) ) {
-	define( 'WWDH_CACHE_VER', '2026-12-23-p3-s4' );
+	define( 'WWDH_CACHE_VER', '2026-12-25-search-terms' );
 }
 add_action( 'init', function () {
 	if ( get_option( 'wwdh_cache_ver' ) === WWDH_CACHE_VER ) {
@@ -408,7 +408,7 @@ function wwdh_priority_meta_map() {
 			'Russia business email list for B2B outreach: company names, business email addresses and phone numbers. Updated {Y}. Request a free sample list.',
 		),
 		'/product/iraq-companies-database/' => array(
-			'Iraq Companies Database {Y} – Emails & Phones | Free Sample',
+			'Iraq Database {Y} – Companies, Emails & Mobile Numbers',
 			'Iraq companies database: company names, business emails and mobile numbers in Baghdad, Basra and Erbil. Updated {Y}. Instant download, free sample first.',
 		),
 		'/product/afghanistan-companies-database/' => array(

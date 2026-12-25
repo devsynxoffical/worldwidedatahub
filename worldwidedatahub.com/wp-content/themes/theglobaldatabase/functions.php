@@ -266,6 +266,7 @@ require_once get_template_directory() . '/inc/wwdh-leads.php';
 require_once get_template_directory() . '/inc/wwdh-seo.php';
 require_once get_template_directory() . '/inc/wwdh-uk-hub.php';
 require_once get_template_directory() . '/inc/wwdh-aeo.php';
+require_once get_template_directory() . '/inc/wwdh-search-terms.php';
 require_once get_template_directory() . '/inc/wwdh-shop.php';
 require_once get_template_directory() . '/inc/wwdh-payments.php';
 require_once get_template_directory() . '/inc/wwdh-faq.php';

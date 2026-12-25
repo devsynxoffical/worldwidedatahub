@@ -30,6 +30,10 @@ while ( have_posts() ) :
 			$wwdh_content = substr_replace( $wwdh_content, '</section>' . $wwdh_inject, $wwdh_hero_end, 10 );
 		}
 	}
+	// Other names buyers search for (inc/wwdh-search-terms.php).
+	if ( function_exists( 'wwdh_landing_search_terms' ) ) {
+		$wwdh_content = wwdh_landing_search_terms( get_post(), $wwdh_content );
+	}
 	// Internal links straight to their final 200 URL (inc/wwdh-phase3-links.php).
 	if ( function_exists( 'wwdh_fix_internal_links' ) ) {
 		$wwdh_content = wwdh_fix_internal_links( $wwdh_content, ( false !== strpos( $wwdh_content, 'id="lead-form"' ) ) ? '#lead-form' : '' );
